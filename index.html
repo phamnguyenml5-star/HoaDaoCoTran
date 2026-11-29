@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Hoa Đào Cổ Trấn 3D – Game khám phá</title>
+<title>Hoa Đào Cổ Trấn 3D – Game khám phá (v12)</title>
 <style>
 html,body{margin:0;height:100%;background:#1b2a1b;overflow:hidden;touch-action:none;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none;-webkit-user-select:none}
 canvas#c{display:block}
@@ -46,7 +46,11 @@ canvas#c{display:block}
 #jump,#buyBtn{position:fixed;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:800;display:none;align-items:center;justify-content:center;z-index:15;text-align:center;line-height:1.1;-webkit-tap-highlight-color:transparent}
 #jump{right:26px;bottom:34px;width:84px;height:84px;background:rgba(255,255,255,.28);font-size:15px}
 #buyBtn{right:198px;bottom:128px;width:68px;height:68px;background:rgba(46,160,90,.85);font-size:13px}
+#homeBtn,#furnBtn{position:fixed;right:198px;bottom:128px;width:72px;height:72px;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:800;display:none;align-items:center;justify-content:center;z-index:15;text-align:center;line-height:1.1;background:rgba(220,120,40,.92);font-size:12px;-webkit-tap-highlight-color:transparent}
 #shop{border-color:#2ea05a}
+#furnPanel{position:fixed;right:10px;top:236px;width:min(290px,60vw);max-height:calc(100vh - 340px);overflow:auto;background:rgba(24,22,30,.94);border:2px solid #e07b1f;border-radius:14px;color:#fff;padding:10px 12px;display:none;z-index:30;font-size:14px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#furnPanel button{background:#e07b1f;border:0;color:#fff;border-radius:8px;padding:6px 9px;font-weight:700;cursor:pointer;font-size:13px}
+#furnPanel .fr{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}#furnPanel .fr b{margin-left:auto;color:#ffd166}
 #speed{left:50%;transform:translateX(-50%)}
 @media (pointer:coarse){
 #run{right:122px;bottom:42px;width:64px;height:64px}
@@ -65,7 +69,7 @@ canvas#c{display:block}
 #act{right:92px;bottom:100px;width:58px;height:58px}
 #ride{right:20px;bottom:168px;width:58px;height:58px}
 #chatBtn{right:92px;bottom:168px;width:52px;height:52px}
-#buyBtn{right:160px;bottom:100px;width:58px;height:58px}
+#buyBtn,#homeBtn,#furnBtn{right:160px;bottom:100px;width:58px;height:58px}
 }
 #tint{position:fixed;inset:0;pointer-events:none;background:transparent;z-index:2;transition:background .6s}
 #wx{position:fixed;right:10px;top:236px;width:150px;box-sizing:border-box;color:#fff;background:rgba(30,20,30,.55);border-radius:12px;padding:6px 8px;font-size:13px;backdrop-filter:blur(4px);z-index:14}
@@ -165,7 +169,7 @@ canvas#c{display:block}
 <div id="hud"><div id="cnt">🌸 Khám phá: 0/0</div><div id="money">💰</div><div id="healthHud">❤️ Máu: <span id="healthNum">100</span>/100<div id="healthBar"><div id="healthFill"></div></div></div><div id="list"></div></div>
 <canvas id="mini" width="150" height="150"></canvas>
 <div id="toast"></div>
-<div id="hint">PC: W/S đi tiến·lùi · A/D xoay hướng nhìn · Shift chạy · Space nhảy · T mua hàng (trong quán) · E mở cửa · F lên/xuống xe (xe vàng trên minimap) · Caps Lock xoay camera tự do · hoặc kéo chuột trái · X emote · P điện thoại · C ngồi ghế · Z nằm/dậy giường (lên cầu thang vào phòng ngủ)<br>Lái xe: W ga · S phanh/lùi · A/D lái · Space phanh tay<br>Mobile: cần điều khiển bên trái · kéo phải xoay camera · chụm 2 ngón để zoom · NHẢY / CHẠY (bấm bật/tắt) · quán có bán súng</div>
+<div id="hint">PC: W/S đi tiến·lùi · A/D xoay hướng nhìn · Shift chạy · Space nhảy · T mua hàng (trong quán) · E mở cửa · F lên/xuống xe (xe vàng trên minimap) · Caps Lock xoay camera tự do · hoặc kéo chuột trái · X emote · P điện thoại · C ngồi ghế · Z nằm/dậy giường (lên cầu thang vào phòng ngủ) · H mua nhà (đứng gần cửa nhà; 1 tiền mặt / 2 chuyển khoản) · K xây nội thất (trong nhà đã mua)<br>Lái xe: W ga · S phanh/lùi · A/D lái · Space phanh tay<br>Mobile: cần điều khiển bên trái · kéo phải xoay camera · chụm 2 ngón để zoom · NHẢY / CHẠY (bấm bật/tắt) · quán có bán súng</div>
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div id="run">CHẠY</div>
 <div id="act">MỞ</div>
@@ -175,7 +179,7 @@ canvas#c{display:block}
 <div id="dlg"><div id="dname">Hazen</div><div id="dtext"></div><div id="dch"></div></div>
 <div id="chat"><div id="clog"></div><input id="cin" placeholder="Nhắn cho Hazen… (Enter gửi, Esc đóng)" maxlength="80" autocomplete="off"></div>
 <div id="chatBtn">💬</div>
-<div id="bag"></div><div id="ammo"></div><div id="xh"></div><div id="bagBtn">🎒</div><div id="fireBtn">BẮN</div><div id="eatBtn">😋 ĂN</div><div id="shop"></div><div id="buyBtn">🛒<br>MUA</div><div id="jump">NHẢY</div><div id="emoteBtn" title="Hành động (X)">🕺</div><div id="phoneBtn" title="Điện thoại (P)">📱</div><div id="emoteMenu"></div><div id="phone"><div class="scr"><div class="sb"><span id="phTime">--:--</span><span>📶 🔋</span></div><div id="pcont"></div><div class="home"><div class="hb" data-p="home" title="Màn hình chính">⌂</div><div class="hb" data-p="close" title="Cất điện thoại">✕</div></div></div></div><div id="timerHud"></div><div id="sitBtn">NGỒI</div>
+<div id="bag"></div><div id="ammo"></div><div id="xh"></div><div id="bagBtn">🎒</div><div id="fireBtn">BẮN</div><div id="eatBtn">😋 ĂN</div><div id="shop"></div><div id="buyBtn">🛒<br>MUA</div><div id="homeBtn">🏠<br>MUA NHÀ</div><div id="furnBtn">🛋<br>NỘI THẤT</div><div id="furnPanel"></div><div id="jump">NHẢY</div><div id="emoteBtn" title="Hành động (X)">🕺</div><div id="phoneBtn" title="Điện thoại (P)">📱</div><div id="emoteMenu"></div><div id="phone"><div class="scr"><div class="sb"><span id="phTime">--:--</span><span>📶 🔋</span></div><div id="pcont"></div><div class="home"><div class="hb" data-p="home" title="Màn hình chính">⌂</div><div class="hb" data-p="close" title="Cất điện thoại">✕</div></div></div></div><div id="timerHud"></div><div id="sitBtn">NGỒI</div>
 <div id="wx"><div id="wxt">🕒</div><div id="wxs"></div></div><button id="settingsBtn">⚙️ Cài đặt</button><div id="settingsPanel"><h3>⚙️ Cài đặt</h3><label><input id="muteWeather" type="checkbox"> 🔇 Tắt âm thanh thời tiết (mưa / sấm)</label><div style="font-size:12px;color:#bbb">Không thay đổi chất lượng đồ họa.</div><button id="settingsClose">Đóng</button></div>
 <div id="zz">💤</div><div id="sleepBtn">NGỦ</div>
 <div id="prompt">[O] Mở cửa</div>
@@ -571,6 +575,7 @@ function roadGeo(list,ytop,ts,pad){const pos=[],uv=[],ind=[];let n=0;
 mesh(BOX,std(0xe7e1d2),2022*K,.6,2022*K,20,1.2,20);
 // ----- houses (detailed, enterable) -----
 const doors=[],houseB=[],houseWH=[],shopOf=new Map(),stairInfo=[],beds=[],HL=[],tvs=[],SEATS=[];let SEATHI=-1;
+const OWNED=new Set(),FSIGNS=[],FSIGN_OF=new Map(),FSM={sale:null,own:null};try{JSON.parse(localStorage.getItem('hdct-houses')||'[]').forEach(n=>OWNED.add(n))}catch(_){}
 function floorY(i,x,y,upper){const b=houseB[i],si=stairInfo[i];if(si){if(x>=si.x0&&x<=si.x1&&y>=si.zt&&y<=si.zb){const t=(si.zb-y)/(si.zb-si.zt),k=Math.min(14,Math.floor(t*15));return b+.17+(si.top-b-.17)/15*(k+1)}return upper?si.top:b+.17}return b+.17}
 function roofG(rh){const A=[-.5,0,.5],B=[.5,0,.5],C=[.5,0,-.5],D=[-.5,0,-.5],R1=[-rh,1,0],R2=[rh,1,0];
  const tris=[A,B,R2,A,R2,R1,C,D,R1,C,R1,R2,D,A,R1,B,C,R2],pos=[],uv=[];
@@ -710,6 +715,7 @@ const woodTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#b58f62';g.fillRect(0,0,w,h);f
    const oy=b+.1,oz=cz+D/2+1.55,so=(x,y,z,sx,sy,sz,c)=>S.furn.push([x,y,z,sx,sy,sz,0,c]);
    if(shop==='cafe'||shop==='pho'){for(const sgx of[-1,1]){const tx=cx+sgx*2.0,sc=sgx>0?'#c0392b':'#2e86c1';so(tx,oy+.42,oz,.55,.04,.55,'#d9d0bd');so(tx,oy+.2,oz,.08,.4,.08,'#9a9a9a');for(const q of[[-.5,0],[.5,0],[0,.5]]){{const ang=Math.atan2(-q[0],-q[1]);SEATS.push({x:tx+q[0],z:oz+q[1],face:ang,fx:Math.sin(ang),fz:Math.cos(ang),hi:-1,lvl:0,sh:.29,r:.9,lv:[-.9,-1.2]})}so(tx+q[0],oy+.2,oz+q[1],.3,.04,.3,sc);so(tx+q[0],oy+.1,oz+q[1],.26,.2,.26,sc)}}}
    else{for(let c2=0;c2<3;c2++){so(cx+W/2-1.3-c2*.7,oy+.2,cz+D/2+.6,.6,.4,.45,'#a67c4e');for(let q=0;q<6;q++)S.sph.push([cx+W/2-1.3-c2*.7-.17+(q%3)*.17,oy+.5,cz+D/2+.6-.08+Math.floor(q/3)*.16,.075,.075,.075,0,['#e67e22','#27ae60','#e74c3c'][c2]])}}}
+  if(!pav&&!shop){const sgx=cx+Math.min(2.6,W/2-.9),sgz=cz+D/2+1.7,sgy=Hterr(sgx/K,sgz/K);S.post.push([sgx-.45,sgy+.6,sgz,.07,1.2,.07,0,'#6b4226'],[sgx+.45,sgy+.6,sgz,.07,1.2,.07,0,'#6b4226']);FSIGN_OF.set(i,FSIGNS.length);FSIGNS.push({i,x:sgx,y:sgy+.95,z:sgz+.05})}
   // interior: ground floor (kitchen/dining or shop), stairs, upper bedroom
   {const fy=b+.17,ix0=cx-W/2+.3,ix1=cx+W/2-.3,iz0=cz-D/2+.3,iz1=cz+D/2-.3,top=b+3.32,Dint=iz1-iz0;
    const fs=(x0,z0,x1,z1,l=0)=>addSolid({x:x0/K,y:z0/K,w:(x1-x0)/K,h:(z1-z0)/K,lvl:l});
@@ -759,6 +765,55 @@ const woodTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#b58f62';g.fillRect(0,0,w,h);f
     F(cx,fy+.012,cz-D*.05,2.4,.02,1.8,RUG[Math.floor(hs2*5)%5]);
     if(!pav&&Dint>6.2&&W>5.2){const zs=iz0+2.1;F(ix0+.5,fy+.25,zs,.9,.5,1.9,'#6d7f8f');F(ix0+.15,fy+.6,zs,.2,.5,1.9,'#5d6f7f');F(ix0+.5,fy+.5,zs-.97,.9,.2,.1,'#5d6f7f');F(ix0+.5,fy+.5,zs+.97,.9,.2,.1,'#5d6f7f');tbl(ix0+1.55,fy,zs,.6,1.0,.4);fs(ix0,zs-1.0,ix0+1.9,zs+1.0);for(const dz3 of[-.45,.45])SEATS.push({x:ix0+.55,z:zs+dz3,face:Math.PI/2,fx:1,fz:0,hi:SEATHI,lvl:0,sh:.47,r:1.0,lv:[1.7,1.4]});
     if(ix1-ix0>6.4){const t2=ix0+3.0;F(t2,fy+.25,zs,.4,.5,1.3,'#5a3f28');F(t2,fy+.8,zs,.07,.58,1.04,'#101010');F(t2,fy+.52,zs,.2,.04,.4,'#222');F(t2-.1,fy+.55,zs+.45,.04,.1,.3,'#c9b97a');tvs.push({x:t2-.042,y:fy+.8,z:zs});fs(t2-.25,zs-.7,t2+.25,zs+.7);(HL[i]=HL[i]||{}).tv={x:ix0+.55,y:fy+.5,z:zs,psi:Math.PI/2}}}
+   // ----- phòng tắm / WC (góc đông-bắc, cạnh bếp & cầu thang) -----
+   {const stRun=Math.max(3.6,Math.min(5.4,Dint-2.6)),stZt=iz1-.7-stRun,bx0=ix1-2.7,bx1=ix1,bz0=iz0,bz1=iz0+3.0;
+    if(!pav&&ix1-ix0>=5.4&&stZt-iz0>=3.4){
+     const WH='#f7f9fa',TL='#d6e9ef',TG='#a9c9d4',MT='#c9ced3',ST='#7fb3c6',mx=(bx0+bx1)/2,mz=(bz0+bz1)/2;
+     F(mx,fy+.011,mz,2.66,.02,2.96,'#dfeaef');
+     for(let q=1;q<6;q++)F(bx0+q*.45,fy+.023,mz,.012,.004,2.96,TG);
+     for(let q=1;q<7;q++)F(mx,fy+.023,bz0+q*.43,2.66,.004,.012,TG);
+     // vách ngăn + khung cửa vòm
+     F(bx0,fy+1.5,bz0+.55,.12,3.0,1.1,wcol);F(bx0,fy+2.6,bz0+2.05,.12,.8,1.9,wcol);F(mx,fy+1.5,bz1-.06,2.7,3.0,.12,wcol);
+     fs(bx0-.06,bz0,bx0+.06,bz0+1.1);fs(bx0-.06,bz1-.12,bx1,bz1);
+     // ốp gạch tường
+     F(mx,fy+.75,iz0+.02,2.7,1.5,.04,TL);F(mx,fy+1.52,iz0+.025,2.7,.04,.05,ST);
+     F(ix1-.02,fy+.75,mz,.04,1.5,3.0,TL);F(ix1-.025,fy+1.52,mz,.05,.04,3.0,ST);
+     F(mx,fy+.75,bz1-.14,2.7,1.5,.04,TL);F(mx,fy+1.52,bz1-.145,2.7,.04,.05,ST);
+     F(bx0+.08,fy+.75,bz0+.55,.04,1.5,1.1,TL);F(bx0+.085,fy+1.52,bz0+.55,.05,.04,1.1,ST);
+     for(let k=1;k<5;k++)F(mx,fy+.3*k,iz0+.045,2.7,.012,.01,TG);
+     for(let q=1;q<6;q++)F(bx0+.45*q,fy+.75,iz0+.045,.012,1.5,.01,TG);
+     // bồn tắm
+     const tx=bx1-.05-.82,tz=iz0+.42;
+     F(tx,fy+.2,tz,1.64,.4,.76,'#f4f7f8');
+     F(tx,fy+.47,tz-.335,1.64,.14,.09,WH);F(tx,fy+.47,tz+.335,1.64,.14,.09,WH);F(tx-.775,fy+.47,tz,.09,.14,.58,WH);F(tx+.775,fy+.47,tz,.09,.14,.58,WH);
+     F(tx,fy+.405,tz,1.46,.012,.58,'#8fd3ea');
+     for(let q=0;q<5;q++)Bl(tx-.5+q*.22+(q%2)*.05,fy+.43,tz+(q%2?.1:-.1),.07,'#ffffff');
+     Bl(tx+.4,fy+.45,tz,.06,'#ffd23f');Bl(tx+.44,fy+.5,tz,.035,'#ffd23f');
+     F(tx-.62,fy+.72,iz0+.12,.04,.04,.14,MT);F(tx-.72,fy+.68,iz0+.06,.04,.04,.04,'#b0b7bd');F(tx-.52,fy+.68,iz0+.06,.04,.04,.04,'#b0b7bd');
+     // vòi sen + rèm
+     F(bx1-.3,fy+1.25,iz0+.05,.03,1.9,.03,MT);F(bx1-.3,fy+2.18,iz0+.15,.03,.03,.22,MT);C(bx1-.3,fy+2.15,iz0+.27,.09,.03,MT);
+     F(tx,fy+2.1,iz0+.86,1.64,.02,.02,MT);F(bx1-.2,fy+1.35,iz0+.86,.3,1.5,.05,'#6fb5c7');F(bx1-.34,fy+1.35,iz0+.87,.08,1.5,.06,'#5aa3b6');
+     F(tx,fy+.025,iz0+1.2,1.0,.012,.5,ST);
+     fs(tx-.82,iz0,bx1,iz0+.85);
+     // bồn cầu
+     const wz=iz0+1.95;
+     F(ix1-.18,fy+.7,wz,.22,.42,.42,WH);F(ix1-.18,fy+.925,wz,.25,.04,.45,'#ffffff');F(ix1-.17,fy+.96,wz,.05,.02,.05,'#9aa3a9');
+     F(ix1-.32,fy+.22,wz,.3,.44,.3,WH);F(ix1-.5,fy+.42,wz,.56,.1,.4,WH);F(ix1-.52,fy+.48,wz,.44,.035,.36,'#ffffff');F(ix1-.54,fy+.5,wz,.28,.01,.22,'#dfe6ea');
+     F(ix1-.06,fy+.85,wz+.5,.1,.12,.12,'#ffffff');C(ix1-.2,fy+.2,wz-.55,.05,.4,MT);
+     F(ix1-.1,fy+1.55,wz,.2,.04,.7,'#8b6a43');C(ix1-.1,fy+1.66,wz-.2,.05,.14,'#b5654a');Bl(ix1-.1,fy+1.78,wz-.2,.07,'#3d8b40');F(ix1-.1,fy+1.62,wz+.15,.1,.1,.12,'#ffffff');C(ix1-.1,fy+1.64,wz+.28,.03,.14,'#e07b9a');
+     fs(ix1-.75,wz-.25,ix1,wz+.25);
+     // bồn rửa mặt + gương
+     const sx=bx0+.55;
+     F(sx,fy+.4,iz0+.27,.8,.8,.5,'#b98b55');F(sx,fy+.4,iz0+.526,.01,.7,.004,'#6b5a42');F(sx-.12,fy+.55,iz0+.53,.03,.1,.02,'#8a8a8a');F(sx+.12,fy+.55,iz0+.53,.03,.1,.02,'#8a8a8a');
+     F(sx,fy+.82,iz0+.27,.86,.04,.54,'#f4f7f8');F(sx,fy+.842,iz0+.29,.5,.01,.34,'#cfd8dc');
+     F(sx,fy+.95,iz0+.07,.03,.2,.03,MT);F(sx,fy+1.04,iz0+.13,.03,.03,.12,MT);
+     F(sx,fy+1.6,iz0+.02,.78,.9,.02,'#7a5a3a');F(sx,fy+1.6,iz0+.035,.7,.82,.015,'#d9eef7');F(sx,fy+2.12,iz0+.06,.5,.05,.08,'#fffbe8');
+     C(sx+.28,fy+.89,iz0+.2,.03,.1,ST);F(sx+.28,fy+.97,iz0+.2,.01,.1,.01,'#e63946');F(sx-.28,fy+.86,iz0+.2,.1,.04,.07,'#f4d6e0');
+     fs(bx0+.12,iz0,bx0+.98,iz0+.52);
+     // khăn tắm + đèn trần
+     F(mx-.3,fy+1.25,bz1-.17,.7,.03,.03,MT);F(mx-.3,fy+1.0,bz1-.185,.55,.5,.03,'#e9a3b8');F(mx+.35,fy+1.0,bz1-.185,.35,.5,.03,'#f2f2f2');
+     C(bx0+1.35,fy+2.99,iz0+1.5,.17,.04,'#fffbe8');
+    }}
    }
    // ----- upstairs bedroom -----
    if(!pav){const f2=top,sx0=ix1-2.4;
@@ -788,7 +843,11 @@ const woodTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#b58f62';g.fillRect(0,0,w,h);f
  glassMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.15,metalness:.2,emissive:0x203040,emissiveIntensity:.55});build(BOX,glassMat,S.glass,false,false);
  build(BOX,std2(0xffffff),S.sill,false,false);build(BOX,std2(0xffffff),S.dframe,false,false);build(BOX,std2(0xffffff),S.step,false,true);
  build(BOX,std2(0xffffff),S.furn,true,true);build(CYL12,std2(0xffffff),S.cyl,true,false);build(ICO1,std2(0xffffff),S.sph,true,false);
- build(BOX,std2(0xffffff),S.post,true,false);build(BOX,std2(0xffffff),S.rail,false,false)}
+ build(BOX,std2(0xffffff),S.post,true,false);build(BOX,std2(0xffffff),S.rail,false,false);
+ {const n=FSIGNS.length;if(n){const mk=(l1,l2,bg)=>ctex(256,128,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=7;g.strokeRect(7,7,w-14,h-14);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='bold 50px "Segoe UI",Arial,sans-serif';g.fillText(l1,w/2,50);g.font='bold 24px "Segoe UI",Arial,sans-serif';g.fillText(l2,w/2,95)});
+  const A=new THREE.InstancedMesh(BOX,new THREE.MeshStandardMaterial({map:mk('BÁN NHÀ','Lại gần để mua','#c62828'),roughness:.8}),n),B=new THREE.InstancedMesh(BOX,new THREE.MeshStandardMaterial({map:mk('NHÀ CỦA','BẠN ✔','#2e7d32'),roughness:.8}),n);
+  for(const m of[A,B]){m.frustumCulled=false;m.castShadow=true;m.matrixAutoUpdate=false;scene.add(m)}FSM.sale=A;FSM.own=B;
+  FSIGNS.forEach((q,k)=>{const o=OWNED.has(q.i);setInst(A,k,q.x,q.y,q.z,o?0:1.25,o?0:.62,o?0:.05,0);setInst(B,k,q.x,q.y,q.z,o?1.25:0,o?.62:0,o?.05:0,0)});A.instanceMatrix.needsUpdate=B.instanceMatrix.needsUpdate=true}}}
 
 // ----- keep trees & bushes out of houses (roof overhang, porch, crowns) -----
 {const offSolid=(x,y)=>{const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL);for(let cx=Math.max(0,gx-1);cx<=Math.min(GN-1,gx+1);cx++)for(let cy=Math.max(0,gy-1);cy<=Math.min(GN-1,gy+1);cy++)for(const s of sgrid[cy*GN+cx])if(s.r!==undefined&&Math.abs(s.x-x)<.01&&Math.abs(s.y-y)<.01)s.off=true};
@@ -1121,7 +1180,7 @@ const vehicles=[];let OBS=vehicles;
 var VID=1;
 function spawnVehicle(kind){let k,l;do{k=Math.floor(lr(0,7));l=Math.floor(lr(0,7))}while(k===3&&l===3);
  const n=nbrs(k,l),nx=n[Math.floor(lr(0,n.length))];
- const tpl=kind==='car'?lpick(['sedan','suv']):'bike',m=makeVehicle(tpl,kind==='car'?lpick(CARCOLS):lpick(BIKECOLS),kind==='car'?0:(lrnd()<.42?2:1));
+ const tpl=kind==='car'?lpick(['sedan','suv']):'bike',col=kind==='car'?lpick(CARCOLS):lpick(BIKECOLS),nr0=kind==='car'?0:(lrnd()<.42?2:1),m=makeVehicle(tpl,col,nr0);m.col=col;m.nr=nr0;
  const v=Object.assign(m,{k,l,nk:nx[0],nl:nx[1],off:kind==='car'?1.1:1.45,cruise:kind==='car'?lr(5.5,7.5):lr(6.5,9),speed:0,rad:kind==='car'?3.4:2.2,look:kind==='car'?5:4,x:0,z:0,psi:0});
  const e=edgeOf(v),s=lr(4,e.len-6);v.x=e.lx0+e.ux*s;v.z=e.lz0+e.uz*s;v.psi=Math.atan2(e.ux,e.uz);v.speed=v.cruise;v.id=VID++;vehicles.push(v)}
 for(let i=0;i<14;i++)spawnVehicle('bike');for(let i=0;i<6;i++)spawnVehicle('car');
@@ -1152,6 +1211,7 @@ function updVeh(v,dt,px,pz){
  let target=v.cruise*(Math.abs(diff)>.5?.55:1);const fx=Math.sin(v.psi),fz=Math.cos(v.psi);
  for(const o of OBS){if(o===v||Math.cos(o.psi-v.psi)<.6)continue;const rx=o.x-v.x,rz=o.z-v.z,ah=rx*fx+rz*fz;if(ah>0&&ah<9){const lat=Math.abs(rx*fz-rz*fx);if(lat<1.5){if(ah<4.5)target=0;else target=Math.min(target,Math.max(0,o.speed))}}}
  {const rx=px-v.x,rz=pz-v.z,ah=rx*fx+rz*fz;if(ah>0&&ah<9&&Math.abs(rx*fz-rz*fx)<1.4)target=0}
+ if(target>0&&MP.remotes.size)for(const q of MP.remotes.values()){if(q.seat)continue;const rx=q.x-v.x,rz=q.z-v.z,ah=rx*fx+rz*fz;if(ah>0&&ah<9&&Math.abs(rx*fz-rz*fx)<1.4){target=0;break}}
  target=Math.min(target,trafficCtl(v,e,s,fx,fz,px,pz,dt));
  v.speed+=(target-v.speed)*Math.min(1,dt*(target<v.speed?4:1.6));
  v.x+=fx*v.speed*dt;v.z+=fz*v.speed*dt;
@@ -1272,7 +1332,7 @@ function spawnPets(){
  // các làng
  [[700,1500],[700,2500],[3300,1100],[3300,3000],[2022,3400],[1200,700],[2700,1000]].forEach((v,j)=>{const sp=petSpot(v[0]+30,v[1]+60);if(sp)addPet(j%2?'cat':'dog',sp[0],sp[1])});
  // trong nhà (gần chỗ xuất phát)
- const ord=houses.map((h,i)=>({i,d:Math.hypot(h.x+h.w/2-2022,h.y+h.h/2-2300)})).filter(o=>!shopOf.has(o.i)).sort((a,b)=>a.d-b.d);
+ const ord=houses.map((h,i)=>({i,d:Math.hypot(h.x+h.w/2-2022,h.y+h.h/2-2300)})).filter(o=>!shopOf.has(o.i)&&!OWNED.has(o.i)).sort((a,b)=>a.d-b.d);
  const kinds=['cat','dog','cat'];let k=0;for(const o of ord){if(k>=kinds.length)break;if(addIndoorPet(kinds[k],o.i))k++}}
 function petStep(p,tx,ty,sp,dt){const dx=tx-p.x,dy=ty-p.y,l=Math.hypot(dx,dy);if(l<1)return false;const ux=dx/l,uy=dy/l,st=Math.min(l,sp*dt);
  let nx=p.x+ux*st,ny=p.y+uy*st;if(petFree(nx,ny,3.5)){p.x=nx;p.y=ny;return true}
@@ -1348,8 +1408,9 @@ function updVit(dt){VIT.hu=Math.max(0,VIT.hu-dt*100/1800);VIT.th=Math.max(0,VIT.
 
 // ---------- per-frame ----------
 function updateLife(dt,tm,px,pz){
- OBS=vehicles.concat(rideables);
- for(const v of vehicles){updVeh(v,dt,px,pz);const d2=(v.x-px)**2+(v.z-pz)**2;v.g.visible=d2<150*150;setCastG(v,d2<55*55)}
+ {const o=OBSB;o.length=0;for(const v of vehicles)o.push(v);for(const r of rideables)o.push(r);for(const r of MP.rva)o.push(r);OBS=o}
+ const MPG=!MP.host&&MP.ok;
+ for(const v of vehicles){if(MPG&&!(v.down>0))mpVehGuest(v,dt);else updVeh(v,dt,px,pz);const d2=(v.x-px)**2+(v.z-pz)**2;v.g.visible=d2<150*150;setCastG(v,d2<55*55)}
  for(const n of npcs)updNPC(n,dt,px,pz,tm);updTaxi(dt,tm);updTL();updPets(dt,tm,px,pz);updSellers(dt,tm,px,pz);updSellerChase(dt);updVit(dt);try{updResidents(dt,tm,px,pz)}catch(e){}try{mpUpdate(dt,tm)}catch(e){}
  for(const f of flags){const near=(f.m.position.x-px)**2+(f.m.position.z-pz)**2<150*150;f.m.visible=near;if(!near)continue;
   const pa=f.geo.attributes.position.array,b=f.base;for(let i=0;i<pa.length;i+=3){const u=b[i]/f.w;pa[i+2]=.12*f.w*u*Math.sin(u*6-tm*5+f.ph);pa[i+1]=b[i+1]-.03*f.w*u*u}
@@ -1369,7 +1430,7 @@ const residents=[];let resInit=false,bathers=[];
 const bedOf=i=>beds.find(b=>b.h===i);
 function resSpots(i){const L=HL[i];if(!L)return null;const b=bedOf(i);return{cook:L.cook,tv:L.tv,pc:L.pc,sleep:b?{x:b.x,y:b.y+.74,z:b.z}:null}}
 function mkPerson(){const fem=lrnd()<.5;return makeHuman({shirt:lpick(SHIRTS),pants:lpick(PANTS),skin:lpick(SKINS),hair:lpick(HAIRS),hairStyle:fem?lpick([1,2,3]):0,legs:fem&&lrnd()<.3?'skirt':'long',sleeve:lrnd()<.3?'long':'short',shoe:0x5a3b28})}
-function spawnResidents(){const ord=houses.map((h,i)=>({i,d:Math.hypot(h.x+h.w/2-2022,h.y+h.h/2-2300)})).filter(o=>HL[o.i]&&!shopOf.has(o.i)).sort((a,b)=>a.d-b.d).slice(0,34);
+function spawnResidents(){const ord=houses.map((h,i)=>({i,d:Math.hypot(h.x+h.w/2-2022,h.y+h.h/2-2300)})).filter(o=>HL[o.i]&&!shopOf.has(o.i)&&!OWNED.has(o.i)).sort((a,b)=>a.d-b.d).slice(0,34);
  ord.forEach((o,k)=>{for(let n=0;n<(k%3===0?2:1);n++){const h=mkPerson();h.g.visible=false;h.g.rotation.order='YXZ';scene.add(h.g);residents.push({i:o.i,h,g:h.g,act:'',off:lr(-.8,.8)+n*.9,pref:(k+n)%2?'pc':'tv',ph:lr(0,6),sp:resSpots(o.i)})}});
  // người tắm biển
  const mkB=(kind,yy)=>{const h=mkPerson(),sx=shoreX(yy);h.g.rotation.order='YXZ';scene.add(h.g);const b={kind,h,g:h.g,y:yy,ph:lr(0,6),dir:lrnd()<.5?1:-1,z0:yy*K};
@@ -1401,25 +1462,92 @@ function updResidents(dt,tm,px,pz){if(!resInit){resInit=true;try{spawnResidents(
   else if(r.cur==='sleep'){h.torso.scale.y=1+Math.sin(tm*1.2+r.i)*.015}}
  updBathers(dt,tm,px,pz)}
 
-// ================= ONLINE: CHƠI VỚI BẠN BÈ (PeerJS, nhập mã phòng) =================
-const MP={peer:null,conns:[],host:false,id:null,remotes:new Map(),name:'Bạn'+Math.floor(10+Math.random()*90),t:0,col:Math.floor(Math.random()*SHIRTS.length)};
+// ================= ONLINE: CHƠI VỚI BẠN BÈ (PeerJS, nhập mã phòng) — v12: đồng bộ bạn bè · xe · giao thông · nhà · nội thất · cửa =================
+const MPV=12,MPH=[houses.length,doors.length,parkedList.length,vehicles.length,Math.round(parkedList.reduce((a,e)=>a+e.x+e.z,0))].join('-');
+const MP={peer:null,conns:[],host:false,id:null,remotes:new Map(),name:'Bạn'+Math.floor(10+Math.random()*90),t:0,col:Math.floor(Math.random()*SHIRTS.length),
+ seq:0,ok:false,tlOff:0,tlSet:0,vv:new Map(),rveh:new Map(),rva:[],last:new Map(),rf:new Map(),fsig:new Map(),ro:new Map(),
+ dirty:{v:1,ho:1,fu:1,dr:1},tmr:{s:0,tv:0,v:0,ho:0,dr:0,w:0},lx:0,lz:0,lt:0,lastRide:null,lastRk:-1};
+const RO=MP.ro,OBSB=[];
 function mpLoad(ok,bad){if(window.Peer)return ok();const l=(u,n)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>n?l(n):bad();document.head.appendChild(e)};l('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')}
 const mpUI=document.createElement('div');mpUI.style.cssText='position:fixed;right:10px;top:300px;z-index:45;font:14px sans-serif;color:#fff;display:flex;flex-direction:column;align-items:flex-end';
 mpUI.innerHTML='<div id="mpB" style="cursor:pointer;box-sizing:border-box;text-align:center;background:rgba(30,20,30,.55);backdrop-filter:blur(4px);padding:6px 8px;border-radius:12px;font-size:14px">👥 Bạn bè</div><div id="mpP" style="display:none;margin-top:6px;background:rgba(20,24,34,.95);border:2px solid #7fd6d6;border-radius:12px;padding:10px;width:230px"><div id="mpS" style="margin-bottom:8px">Chưa kết nối</div><input id="mpN" maxlength="12" placeholder="Tên của bạn" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:6px;border-radius:8px;border:0"><button id="mpC" style="width:100%;padding:8px;margin-bottom:6px;border:0;border-radius:8px;background:#1f8a8a;color:#fff;font-weight:700">Tạo phòng</button><input id="mpI" maxlength="8" placeholder="Nhập mã phòng" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:6px;border-radius:8px;border:0;text-transform:uppercase"><button id="mpJ" style="width:100%;padding:8px;border:0;border-radius:8px;background:#e9c46a;font-weight:700">Vào phòng</button></div>';
 document.body.appendChild(mpUI);
-function mpPos(){const em=document.getElementById('emoteMenu');mpUI.style.display=(phoneOpen||(em&&em.style.display==='block'))?'none':'flex';const w=document.getElementById('wx');if(!w)return;const r=w.getBoundingClientRect();if(!r.width)return;mpUI.style.right=Math.max(4,innerWidth-r.right)+'px';mpUI.style.top=(r.bottom+6)+'px';mpEl('mpB').style.width=r.width+'px';mpEl('mpP').style.maxWidth=Math.min(230,innerWidth-16)+'px'}
-setInterval(mpPos,150);addEventListener('resize',mpPos);
+let mpPosKey='';
+function mpPos(){const em=document.getElementById('emoteMenu');const dsp=(phoneOpen||(em&&em.style.display==='block'))?'none':'flex';if(mpUI.style.display!==dsp)mpUI.style.display=dsp;const w=document.getElementById('wx');if(!w)return;const r=w.getBoundingClientRect();if(!r.width)return;const key=r.right+'|'+r.bottom+'|'+r.width+'|'+innerWidth;if(key===mpPosKey)return;mpPosKey=key;mpUI.style.right=Math.max(4,innerWidth-r.right)+'px';mpUI.style.top=(r.bottom+6)+'px';mpEl('mpB').style.width=r.width+'px';mpEl('mpP').style.maxWidth=Math.min(230,innerWidth-16)+'px'}
+setInterval(mpPos,400);addEventListener('resize',()=>{mpPosKey='';mpPos()});
 const mpEl=id=>document.getElementById(id);mpEl('mpN').value=MP.name;
 for(const id of['mpN','mpI'])mpEl(id).addEventListener('keydown',e=>e.stopPropagation());
 mpEl('mpB').addEventListener('click',()=>{const p=mpEl('mpP');p.style.display=p.style.display==='block'?'none':'block'});
 const mpSay=t=>{mpEl('mpS').textContent=t};
-function mpBroadcast(d,except){for(const c of MP.conns)if(c!==except&&c.open)try{c.send(d)}catch(e){}}
-function mpSetup(c){c.on('open',()=>{MP.conns.push(c);showToast('👥 Có bạn vào chơi!');mpSay((MP.host?'Phòng: '+MP.code:'Đã vào phòng')+' · '+MP.conns.length+' kết nối')});
- c.on('data',d=>{if(!d)return;if(d.t==='s'){let r=MP.remotes.get(d.id);if(!r){r=mpMake(d);MP.remotes.set(d.id,r)}Object.assign(r.tg,d);r.last=performance.now();if(MP.host)mpBroadcast(d,c)}else if(d.t==='l'){mpDrop(d.id);if(MP.host)mpBroadcast(d,c)}else if(d.t==='w'){if(!MP.host){tod=d.tod;nextWx=tm+9999;if(wxType!==d.wx)setWx(d.wx,false)}}else if(d.t==='c'){mpChatShow(d.n,d.m,d.id);if(MP.host)mpBroadcast(d,c)}});
- const gone=()=>{const i=MP.conns.indexOf(c);if(i>=0)MP.conns.splice(i,1);mpDrop(c.peer);if(MP.host)mpBroadcast({t:'l',id:c.peer});showToast('👋 Một bạn đã rời phòng');mpSay((MP.host?'Phòng: '+MP.code:'Đã vào phòng')+' · '+MP.conns.length+' kết nối')};c.on('close',gone);c.on('error',gone)}
-function mpStart(code){MP.name=(mpEl('mpN').value||MP.name).slice(0,12);mpLoad(()=>{try{MP.peer&&MP.peer.destroy()}catch(e){}MP.conns=[];
+function mpStat(){if(!MP.id)return;mpSay((MP.host?'Phòng: '+MP.code:'Đã vào phòng')+' · '+(MP.remotes.size+1)+' người chơi')}
+// ---- gửi: drop=bỏ gói nếu kênh đang nghẽn (chỉ cho gói trạng thái), world=chỉ gửi cho kết nối đã bắt tay hợp lệ ----
+function mpBroadcast(d,except,drop,world){for(const c of MP.conns){if(c===except||!c.open)continue;if(world&&(!c._hs||c._bad))continue;if(drop){try{if(c.dataChannel&&c.dataChannel.bufferedAmount>48000)continue}catch(e){}}try{c.send(d)}catch(e){}}}
+function mpSendTo(c,d){if(c.open)try{c.send(d)}catch(e){}}
+function mpFwd(c,d){if(!MP.host)return;MP.last.set(d.t+d.id,d);mpBroadcast(d,c,false,true)}
+// ---- thông điệp trạng thái thế giới của riêng mình ----
+const mpR2=v=>+(+v).toFixed(2);
+function mpMsgV(){const l=[];for(const r of rideables)if(r.sid)l.push({k:r.sid,v:r.ver||1,tp:r.tpl,c:r.col||0,x:mpR2(r.x),z:mpR2(r.z),y:mpR2(r.gy||0),p:+(+r.psi).toFixed(3)});return{t:'v',id:MP.id,l}}
+function mpMsgHo(){return{t:'ho',id:MP.id,n:MP.name,l:[...OWNED]}}
+function mpMsgFu(){return{t:'fu',id:MP.id,l:FURN.map(f=>({h:f.h,l:f.l,k:f.k,x:mpR2(f.x),z:mpR2(f.z),r:f.r}))}}
+function mpMsgDo(){const l=[];doors.forEach((d,i)=>{if(d.target===1&&!d.rmo)l.push(i)});return{t:'do',id:MP.id,l}}
+// ---- xe dùng chung: id 'p<idx>' = xe đỗ, 't<id>' = xe giao thông, 'x<peer>' = xe tạm (taxi...) ----
+function mpClaim(r){const v=(MP.vv.get(r.sid)||0)+1;MP.vv.set(r.sid,v);r.ver=v;MP.dirty.v=1}
+function mpHideParked(e){if(e.gone)return;for(const m of pkMeshes[e.tpl]){setInst(m,e.idx,0,-60,0,0,0,0,0);m.instanceMatrix.needsUpdate=true}e.gone=true;if(e.solid)e.solid.off=true}
+function mpHideTraffic(id){const ix=vehicles.findIndex(v=>v.id===id);if(ix>=0){const v=vehicles[ix];vehicles.splice(ix,1);scene.remove(v.g)}}
+function mpHideOrig(sid){if(sid[0]==='p'){const e=parkedList[+sid.slice(1)];if(e)mpHideParked(e)}else if(sid[0]==='t')mpHideTraffic(+sid.slice(1))}
+function mpEnsureProxy(sid,tp,c){let pv=MP.rveh.get(sid);if(pv)return pv;if(tp!=='sedan'&&tp!=='suv'&&tp!=='bike')return null;
+ const v=makeVehicle(tp,(c|0)||0xffd23f,0),car=v.kind==='car';pv=Object.assign(v,{sid,col:(c|0)||0xffd23f,x:0,z:0,psi:0,speed:0,gy:0,max:car?22:17,wb:car?2.6:1.2,ms:car?.5:.6,owner:null,ridden:null});
+ MP.rveh.set(sid,pv);MP.rva.push(pv);mpHideOrig(sid);return pv}
+function mpRvDel(sid,keep){const pv=MP.rveh.get(sid);if(!pv)return;MP.rveh.delete(sid);const i=MP.rva.indexOf(pv);if(i>=0)MP.rva.splice(i,1);if(!keep)scene.remove(pv.g)}
+function mpRecvV(d){const s=d.id;if(s===MP.id||!Array.isArray(d.l))return;
+ for(const e of d.l){if(!e||typeof e.k!=='string'||!isFinite(e.x)||!isFinite(e.z))continue;
+  const sid=e.k,ver=e.v|0,kv=MP.vv.get(sid)||0,li=rideables.findIndex(q=>q.sid===sid);let pv=MP.rveh.get(sid);
+  if(ver<kv)continue;
+  if(li>=0){if(ver===kv&&!(s<MP.id))continue;const q=rideables[li];if(ride===q){try{dismount()}catch(_){}}if(ride===q)continue;scene.remove(q.g);rideables.splice(li,1)}
+  else if(ver===kv&&pv&&pv.owner&&pv.owner!==s&&MP.remotes.has(pv.owner))continue;
+  MP.vv.set(sid,ver);
+  if(!pv)pv=mpEnsureProxy(sid,e.tp,e.c);if(!pv)continue;
+  pv.owner=s;pv.ver=ver;mpHideOrig(sid);
+  if(!pv.ridden){pv.x=e.x;pv.z=e.z;pv.psi=+e.p||0;pv.gy=+e.y||0;pv.g.position.set(pv.x,pv.gy+.02,pv.z);pv.g.rotation.y=pv.psi}}}
+// ---- giao thông: máy chủ phòng quyết định, máy khách nội suy ----
+function mpTV(a){if(!Array.isArray(a))return;const now=performance.now(),m=new Map(),seen=new Set();for(const v of vehicles)m.set(v.id,v);
+ for(let i=0;i+9<a.length;i+=10){const v=m.get(a[i]);if(!v)continue;seen.add(a[i]);v.rt={x:a[i+1],z:a[i+2],psi:a[i+3],sp:a[i+4],t:now};v.k=a[i+5];v.l=a[i+6];v.nk=a[i+7];v.nl=a[i+8];v.pn=null;if(a[i+9]>0&&!(v.down>0))v.down=a[i+9]}
+ for(let j=vehicles.length-1;j>=0;j--){const v=vehicles[j];if(!seen.has(v.id)){scene.remove(v.g);vehicles.splice(j,1)}}}
+function mpVehGuest(v,dt){const r=v.rt;if(r){const age=Math.min(.4,(performance.now()-r.t)/1000),tx=r.x+Math.sin(r.psi)*r.sp*age,tz=r.z+Math.cos(r.psi)*r.sp*age,k=1-Math.exp(-dt*10);
+  if(Math.abs(tx-v.x)+Math.abs(tz-v.z)>20){v.x=tx;v.z=tz;v.psi=r.psi}else{v.x+=(tx-v.x)*k;v.z+=(tz-v.z)*k}const dp=wrapA(r.psi-v.psi);v.psi+=dp*k;v.speed=r.sp;if(v.kind==='bike')v.g.rotation.z+=(-dp*.35*Math.min(1,Math.abs(v.speed)/6)-v.g.rotation.z)*k}
+ v.g.position.set(v.x,Hplayer(v.x/K,v.z/K)+.02,v.z);v.g.rotation.y=v.psi;for(const w of v.wheels)w.rotation.x+=v.speed*dt/v.wr}
+// ---- cửa nhà: ai mở thì người đó đóng ----
+function mpRecvDo(d){const s=d.id;if(s===MP.id)return;const set=new Set(d.l||[]);doors.forEach((o,i)=>{if(set.has(i)){if(!o.rmo||o.rmo===s){o._rm=1;o.target=1;o._rm=0;o.rmo=s}}else if(o.rmo===s){o._rm=1;o.target=0;o._rm=0;o.rmo=null}})}
+doors.forEach(d=>{let tg=d.target;Object.defineProperty(d,'target',{get(){return tg},set(v){if(v===tg)return;tg=v;if(!d._rm){d.rmo=null;MP.dirty.dr=1}},enumerable:true,configurable:true})});
+// ---- nhà đã có chủ + nội thất của bạn bè ----
+function mpHouseSold(i){for(let k=residents.length-1;k>=0;k--)if(residents[k].i===i){scene.remove(residents[k].g);residents.splice(k,1)}for(let k=pets.length-1;k>=0;k--)if(pets[k].indoor&&pets[k].hi===i){scene.remove(pets[k].g);pets.splice(k,1)}houseSignUpdate(i)}
+function mpRecvHo(d){const s=d.id;if(s===MP.id)return;const nm=String(d.n||'Bạn').slice(0,12),set=new Set((d.l||[]).filter(i=>Number.isInteger(i)&&houses[i]));
+ for(const i of set){const o=RO.get(i);if(!o||o.id!==s){if(OWNED.has(i))continue;RO.set(i,{id:s,n:nm});mpHouseSold(i)}}
+ for(const[i,o]of[...RO])if(o.id===s&&!set.has(i)){RO.delete(i);houseSignUpdate(i)}}
+function mpFurnClear(id){const old=MP.rf.get(id)||[];for(const it of old){furnUnsolid(it);scene.remove(it.g)}MP.rf.delete(id);MP.fsig.delete(id)}
+function mpRecvFu(d){const s=d.id;if(s===MP.id||!Array.isArray(d.l))return;const sig=JSON.stringify(d.l);if(MP.fsig.get(s)===sig)return;mpFurnClear(s);MP.fsig.set(s,sig);const arr=[];
+ for(const rec of d.l){if(!rec||!FDEF[rec.k]||!houses[rec.h]||!isFinite(rec.x)||!isFinite(rec.z))continue;const it={h:rec.h,l:rec.l?1:0,k:rec.k,x:rec.x,z:rec.z,r:rec.r|0,g:mkFurn(rec.k),sol:null};it.g.position.set(it.x,furnY(it.h,it.l),it.z);it.g.rotation.y=it.r*Math.PI/2;scene.add(it.g);furnSolid(it);arr.push(it)}MP.rf.set(s,arr)}
+function mpPeerGone(id){for(const[i,o]of[...RO])if(o.id===id){RO.delete(i);houseSignUpdate(i)}mpFurnClear(id);
+ doors.forEach(o=>{if(o.rmo===id){o._rm=1;o.target=0;o._rm=0;o.rmo=null}});for(const k of[...MP.last.keys()])if(k.endsWith(id))MP.last.delete(k)}
+// ---- kết nối ----
+function mpSetup(c){c.on('open',()=>{if(MP.conns.indexOf(c)<0)MP.conns.push(c);showToast('👥 Có bạn vào chơi!');mpStat();mpSendTo(c,{t:'h',id:MP.id,ver:MPV,hash:MPH});if(MP.host)mpSendTo(c,{t:'w',tod,wx:wxType,tm});for(const k in MP.dirty)MP.dirty[k]=1});
+ c.on('data',d=>{if(!d||typeof d!=='object')return;const t=d.t;
+  if(t==='h'){c._hs=true;c._bad=(d.hash!==MPH||d.ver!==MPV);if(c._bad)mpSay('⚠ Hai máy khác phiên bản/bản đồ — chỉ đồng bộ người chơi & chat');else{mpStat();if(MP.host)for(const m of MP.last.values())mpSendTo(c,m)}for(const k in MP.dirty)MP.dirty[k]=1;return}
+  if(t==='s'){if(typeof d.id!=='string'||!isFinite(d.x)||!isFinite(d.z)||!isFinite(d.y)||!isFinite(d.f))return;let r=MP.remotes.get(d.id);if(!r){r=mpMake(d);MP.remotes.set(d.id,r);mpStat()}else{if(d.q<=r.q)return;r.q=d.q;Object.assign(r.tg,d)}r.last=performance.now();if(MP.host)mpBroadcast(d,c,true);return}
+  if(t==='l'){mpDrop(d.id);mpPeerGone(d.id);if(MP.host)mpBroadcast(d,c);return}
+  if(t==='w'){if(!MP.host&&isFinite(d.tod)){tod=d.tod;nextWx=tm+9999;if(wxType!==d.wx&&WXN[d.wx])setWx(d.wx,false);if(isFinite(d.tm)){const o=d.tm-tm;MP.tlOff=MP.tlSet?MP.tlOff+(o-MP.tlOff)*.3:o;MP.tlSet=1}}return}
+  if(t==='c'){mpChatShow(String(d.n||'Bạn').slice(0,12),String(d.m||'').slice(0,80),d.id);if(MP.host)mpBroadcast(d,c);return}
+  if(!c._hs||c._bad)return;
+  if(t==='tv'){if(!MP.host)mpTV(d.a)}
+  else if(t==='v'){mpRecvV(d);mpFwd(c,d)}
+  else if(t==='ho'){mpRecvHo(d);mpFwd(c,d)}
+  else if(t==='fu'){mpRecvFu(d);mpFwd(c,d)}
+  else if(t==='do'){mpRecvDo(d);mpFwd(c,d)}});
+ const gone=()=>{if(c._gone)return;c._gone=true;const i=MP.conns.indexOf(c);if(i>=0)MP.conns.splice(i,1);mpDrop(c.peer);mpPeerGone(c.peer);if(MP.host)mpBroadcast({t:'l',id:c.peer});showToast('👋 Một bạn đã rời phòng');
+  if(!MP.host&&!MP.conns.length){for(const id of[...MP.remotes.keys()])mpDrop(id);nextWx=tm+30;MP.ok=false;mpSay('Đã mất kết nối với phòng')}else mpStat()};c.on('close',gone);c.on('error',gone)}
+function mpStart(code){MP.name=(mpEl('mpN').value||MP.name).slice(0,12);mpLoad(()=>{try{MP.peer&&MP.peer.destroy()}catch(e){}for(const id of[...MP.remotes.keys()]){mpDrop(id);mpPeerGone(id)}MP.conns=[];MP.last.clear();MP.ok=false;MP.id=null;
   MP.host=!code;MP.code=code||Math.random().toString(36).slice(2,6).toUpperCase();const p=MP.peer=new Peer(MP.host?'hdct-'+MP.code:undefined);
-  p.on('open',id=>{MP.id=id;mpChat.style.display='block';if(MP.host)mpSay('Phòng: '+MP.code+' — gửi mã này cho bạn bè');else{mpSay('Đang vào phòng '+code+'…');mpSetup(p.connect('hdct-'+code,{reliable:false}))}});
+  p.on('open',id=>{MP.id=id;mpChat.style.display='block';for(const k in MP.dirty)MP.dirty[k]=1;if(MP.host)mpSay('Phòng: '+MP.code+' — gửi mã này cho bạn bè');else{mpSay('Đang vào phòng '+code+'…');mpSetup(p.connect('hdct-'+code,{reliable:false}))}});
   p.on('connection',mpSetup);p.on('error',e=>{mpSay(e.type==='unavailable-id'?'Mã trùng, bấm lại':e.type==='peer-unavailable'?'Không tìm thấy phòng':'Lỗi mạng: '+e.type)})},()=>mpSay('Không tải được PeerJS (cần internet)'))}
 mpEl('mpC').addEventListener('click',()=>mpStart(null));mpEl('mpJ').addEventListener('click',()=>{const c=mpEl('mpI').value.trim().toUpperCase();if(c)mpStart(c)});
 const mpChat=document.createElement('div');mpChat.style.cssText='position:fixed;left:10px;bottom:70px;width:min(280px,70vw);z-index:45;font:13px sans-serif;color:#fff;display:none';
@@ -1430,34 +1558,62 @@ let mcOpen=true,mcUn=0;function mcSet(o){mcOpen=o;mpEl('mcBody').style.display=o
 mpEl('mcH').addEventListener('click',()=>mcSet(!mcOpen));
 addEventListener('keydown',e=>{if(e.key==='Enter'&&mpChat.style.display==='block'&&document.activeElement.tagName!=='INPUT'&&!talk&&!chatOpen){mcSet(true);mpEl('mcI').focus();e.preventDefault()}});
 function mpBubble(txt){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.font='bold 34px sans-serif';const w=Math.min(500,q.measureText(txt).width+36);q.fillStyle='rgba(255,255,255,.95)';q.beginPath();q.roundRect(256-w/2,8,w,64,22);q.fill();q.fillStyle='#222';q.textAlign='center';q.fillText(txt,256,52);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(4.4,.82,1);sp.position.y=3.7;sp.renderOrder=10;return sp}
-function mpSayOn(g,txt){if(g.__bub){g.remove(g.__bub)}const b=g.__bub=mpBubble(txt);g.add(b);clearTimeout(g.__bt);g.__bt=setTimeout(()=>{g.remove(b);if(g.__bub===b)g.__bub=null},5000)}
+function mpBubFree(g,b){g.remove(b);if(b.material){if(b.material.map)b.material.map.dispose();b.material.dispose()}if(g.__bub===b)g.__bub=null}
+function mpSayOn(g,txt){if(g.__bub)mpBubFree(g,g.__bub);const b=g.__bub=mpBubble(txt);g.add(b);clearTimeout(g.__bt);g.__bt=setTimeout(()=>mpBubFree(g,b),5000)}
 function mpChatShow(n,m,id){const L=mpEl('mcL'),d=document.createElement('div');d.style.cssText='background:rgba(20,24,34,.7);padding:3px 8px;border-radius:10px;width:fit-content;max-width:100%;word-break:break-word';d.textContent=n+': '+m;L.appendChild(d);while(L.children.length>6)L.removeChild(L.firstChild);if(!mcOpen&&id!==MP.id){mcUn++;const n=mpEl('mcN');n.textContent=mcUn;n.style.display='inline'}setTimeout(()=>d.remove(),20000);
  const r=id&&MP.remotes.get(id);if(r)mpSayOn(r.g,m);else if(id===MP.id)mpSayOn(pl,m)}
 function mpChatSend(){const i=mpEl('mcI'),m=i.value.trim();if(!m||!MP.id)return;i.value='';const d={t:'c',id:MP.id,n:MP.name,m};mpChatShow(MP.name,m,MP.id);mpBroadcast(d)}
 function mpTag(name){const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');q.font='bold 32px sans-serif';q.textAlign='center';q.lineWidth=6;q.strokeStyle='#000';q.strokeText(name,128,44);q.fillStyle='#fff';q.fillText(name,128,44);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(2,.5,1);sp.position.y=2.9;sp.renderOrder=9;return sp}
-function mpMake(d){const h=makeHuman({shirt:SHIRTS[(d.col||0)%SHIRTS.length],pants:PANTS[(d.col||0)%PANTS.length],hairStyle:(d.col||0)%4,helmet:null});h.g.rotation.order='YXZ';scene.add(h.g);h.g.add(mpTag(d.n||'Bạn'));return{h,g:h.g,tg:Object.assign({},d),ph:0,x:d.x,z:d.z,y:d.y,f:d.f||0,rv:null,last:performance.now(),rk:0}}
-function mpDrop(id){const r=MP.remotes.get(id);if(!r)return;scene.remove(r.g);if(r.rv)scene.remove(r.rv.g);MP.remotes.delete(id)}
+function mpMake(d){const h=makeHuman({shirt:SHIRTS[(d.col||0)%SHIRTS.length],pants:PANTS[(d.col||0)%PANTS.length],hairStyle:(d.col||0)%4,helmet:null});h.g.rotation.order='YXZ';scene.add(h.g);h.g.add(mpTag(String(d.n||'Bạn').slice(0,12)));return{h,g:h.g,tg:Object.assign({},d),ph:0,x:d.x,z:d.z,y:d.y,f:d.f||0,seat:null,last:performance.now(),q:d.q||0}}
+function mpSeat(r,pv){r.seat=pv;pv.ridden=r;if(pv.kind==='bike'){pv.g.add(r.g);poseRider(r.h,0);r.g.visible=true}else r.g.visible=false}
+function mpUnseat(r){const pv=r.seat;r.seat=null;if(!pv)return;pv.ridden=null;
+ if(pv.kind==='bike'){scene.add(r.g);const h=r.h;for(const q of[0,1]){h.legs[q].hip.rotation.set(0,0,0);h.legs[q].knee.rotation.set(0,0,0);h.arms[q].sh.rotation.set(0,0,0);h.arms[q].el.rotation.set(0,0,0)}h.torso.rotation.set(0,0,0);h.head.rotation.set(0,0,0);r.g.scale.setScalar(ROBS);r.g.rotation.set(0,0,0)}
+ else r.g.visible=true;
+ if(pv.sid[0]==='x')mpRvDel(pv.sid)}
+function mpDrop(id){const r=MP.remotes.get(id);if(!r)return;if(r.seat)mpUnseat(r);r.g.traverse(o=>{if(o.isSprite&&o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});scene.remove(r.g);MP.remotes.delete(id);mpStat()}
 function mpUpdate(dt,tm){if(!MP.peer||!MP.id)return;
- MP.tw=(MP.tw||0)-dt;if(MP.host&&MP.tw<=0&&MP.conns.length){MP.tw=2;mpBroadcast({t:'w',tod,wx:wxType})}
- MP.t-=dt;if(MP.t<=0&&MP.conns.length){MP.t=.1;const rd=typeof ride!=='undefined'&&ride,m={t:'s',id:MP.id,n:MP.name,col:MP.col};
-  if(rd){m.x=rd.x;m.z=rd.z;m.y=rd.gy||0;m.f=rd.psi;m.rk=rd.kind==='bike'?1:2;m.mv=Math.abs(rd.speed||0)>.5}else{m.x=P.x*K;m.z=P.y*K;m.y=P.h+P.jy;m.f=P.face;m.rk=0;m.mv=!!P.moving}
-  mpBroadcast(m)}
- const now=performance.now(),k=Math.min(1,dt*10);
- for(const[id,r]of[...MP.remotes]){if(now-r.last>9000){mpDrop(id);continue}const t=r.tg;r.x+=(t.x-r.x)*k;r.z+=(t.z-r.z)*k;r.y+=(t.y-r.y)*k;r.f+=wrapA(t.f-r.f)*k;
-  const mv=Math.hypot(t.x-r.x,t.z-r.z)>.05||t.mv;
-  if(t.rk!==r.rk){if(r.rk===1&&r.rv){scene.add(r.g);scene.remove(r.rv.g);r.rv=null;const h=r.h;for(const q of[0,1]){h.legs[q].hip.rotation.set(0,0,0);h.legs[q].knee.rotation.set(0,0,0);h.arms[q].sh.rotation.set(0,0,0);h.arms[q].el.rotation.set(0,0,0)}h.torso.rotation.set(0,0,0);h.head.rotation.set(0,0,0);r.g.scale.setScalar(ROBS)}
-   if(t.rk===1){r.rv=makeVehicle('bike',BIKECOLS[(t.col||0)%BIKECOLS.length],0);r.rv.g.add(r.g);poseRider(r.h,0)}r.rk=t.rk}
-  if(r.rk===1&&r.rv){r.rv.g.position.set(r.x,r.y+.02,r.z);r.rv.g.rotation.y=r.f;for(const w of r.rv.wheels)w.rotation.x+=dt*(mv?8:0)}
-  else{r.g.visible=r.rk!==2;r.g.position.set(r.x,r.y,r.z);r.g.rotation.y=r.f;r.ph+=dt*(mv?9:0);animateHuman(r.h,dt,mv,false,r.ph,tm)}}}
+ const live=MP.conns.length>0;MP.ok=MP.conns.some(c=>c._hs&&!c._bad);const px=P.x*K,pz=P.y*K,now=performance.now(),T=MP.tmr,D=MP.dirty;
+ // 1) giờ + thời tiết + pha đèn giao thông (chủ phòng quyết định)
+ T.w-=dt;if(MP.host&&live&&T.w<=0){T.w=2;mpBroadcast({t:'w',tod,wx:wxType,tm})}
+ // 2) trạng thái bản thân (thích ứng: đi thì 14Hz, đứng yên 2Hz)
+ const rd=typeof ride!=='undefined'&&ride;if(MP.lastRide!==rd){MP.lastRide=rd;D.v=1;T.s=0}
+ T.s-=dt;
+ if(live&&T.s<=0){let x,z,y,f,rk,mv,sp;
+  if(rd){x=rd.x;z=rd.z;y=rd.gy||0;f=rd.psi;rk=rd.kind==='bike'?1:2;sp=rd.speed||0;mv=Math.abs(sp)>.5}
+  else{x=px;z=pz;y=P.h+P.jy;f=P.face;rk=0;mv=!!P.moving;const dtp=Math.max(.02,(now-MP.lt)/1000);sp=MP.lt?((x-MP.lx)*Math.sin(f)+(z-MP.lz)*Math.cos(f))/dtp:0;sp=Math.max(-4,Math.min(40,sp));if(!mv)sp=0}
+  MP.lx=x;MP.lz=z;MP.lt=now;T.s=(mv||rk!==MP.lastRk)?.07:.45;MP.lastRk=rk;
+  const m={t:'s',q:++MP.seq,id:MP.id,n:MP.name,col:MP.col,x:mpR2(x),z:mpR2(z),y:mpR2(y),f:+(+f).toFixed(3),rk,mv,s:mpR2(sp),rv:0};
+  if(rd){m.rv=rd.sid||('x'+MP.id);m.vt=rd.tpl||'sedan';m.vc=rd.col||0xffd23f}
+  mpBroadcast(m,null,true)}
+ // 3) trạng thái thế giới (gửi ngay khi đổi + nhắc lại định kỳ để chống mất gói)
+ if(live&&MP.ok){
+  T.v-=dt;if(D.v||T.v<=0){const m=mpMsgV();if(m.l.length||D.v)mpBroadcast(m,null,false,true);D.v=0;T.v=1}
+  T.dr-=dt;if(D.dr||T.dr<=0){const m=mpMsgDo();if(m.l.length||D.dr)mpBroadcast(m,null,false,true);D.dr=0;T.dr=2}
+  T.ho-=dt;if(D.ho||T.ho<=0){if(OWNED.size||D.ho)mpBroadcast(mpMsgHo(),null,false,true);D.ho=0;T.ho=3}
+  T.fu-=dt;if(D.fu||T.fu<=0){if(FURN.length||D.fu)mpBroadcast(mpMsgFu(),null,false,true);D.fu=0;T.fu=3}
+  if(MP.host){T.tv-=dt;if(T.tv<=0){T.tv=.2;const a=[];for(const v of vehicles)a.push(v.id,mpR2(v.x),mpR2(v.z),+(+v.psi).toFixed(3),mpR2(v.speed||0),v.k,v.l,v.nk,v.nl,v.down>0?+v.down.toFixed(1):0);mpBroadcast({t:'tv',a},null,true,true)}}}
+ // 4) hiển thị bạn bè: nội suy + dự đoán chuyển động theo vận tốc, xe dùng chung
+ const k=1-Math.exp(-dt*12);
+ for(const[id,r]of[...MP.remotes]){if(now-r.last>9000){mpDrop(id);continue}
+  const t=r.tg,sp=t.s||0,age=Math.min(.3,(now-r.last)/1000),tx=t.x+Math.sin(t.f)*sp*age,tz=t.z+Math.cos(t.f)*sp*age;
+  if(Math.abs(tx-r.x)+Math.abs(tz-r.z)>40){r.x=tx;r.z=tz;r.y=t.y;r.f=t.f}else{r.x+=(tx-r.x)*k;r.z+=(tz-r.z)*k;r.y+=(t.y-r.y)*k;r.f+=wrapA(t.f-r.f)*k}
+  const mv=!!t.mv||Math.abs(sp)>.3;
+  const pv=t.rv?(MP.rveh.get(t.rv)||mpEnsureProxy(t.rv,t.vt,t.vc)):null;
+  if(r.seat!==pv){if(r.seat)mpUnseat(r);if(pv)mpSeat(r,pv)}
+  if(pv){pv.x=r.x;pv.z=r.z;pv.gy=r.y;pv.psi=r.f;pv.speed=sp;pv.owner=id;pv.g.position.set(r.x,r.y+.02,r.z);pv.g.rotation.y=r.f;for(const w of pv.wheels)w.rotation.x+=dt*sp/pv.wr}
+  else{const dx=r.x-px,dz=r.z-pz,d2=dx*dx+dz*dz,vis=d2<260*260;r.g.visible=vis;if(vis){r.g.position.set(r.x,r.y,r.z);r.g.rotation.y=r.f;r.ph+=dt*(mv?9:0);animateHuman(r.h,dt,mv,false,r.ph,tm);setCastG(r,d2<60*60)}}}
+ for(const pv of MP.rva){const dx=pv.x-px,dz=pv.z-pz,d2=dx*dx+dz*dz;pv.g.visible=d2<170*170;setCastG(pv,d2<55*55)}}
 // ================= RIDEABLE VEHICLES (any vehicle can be mounted) =================
-const rideables=[];
+const rideables=[];const VHARR=[vehicles,rideables,MP.rva];
 const kindOf=o=>o.kind||(o.tpl==='bike'?'bike':'car');
 function nearestVehicle(px,pz,R){let best=null,bd=(R||4)**2;const chk=(o,x,z,t)=>{const d=(x-px)**2+(z-pz)**2;if(d<bd){bd=d;best={t,o}}};
- for(const r of rideables)chk(r,r.x,r.z,'r');for(const v of vehicles)chk(v,v.x,v.z,'t');for(const e of parkedList)if(!e.gone)chk(e,e.x,e.z,'p');return best}
+ for(const r of rideables)chk(r,r.x,r.z,'r');for(const v of vehicles)chk(v,v.x,v.z,'t');for(const e of parkedList)if(!e.gone)chk(e,e.x,e.z,'p');for(const q of MP.rva)if(!q.ridden)chk(q,q.x,q.z,'m');return best}
 function takeVehicle(n){let r;
- if(n.t==='p'){r=convertParked(n.o);rideables.push(r)}
- else if(n.t==='t'){r=n.o;const ix=vehicles.indexOf(r);if(ix>=0)vehicles.splice(ix,1);rideables.push(r);r.gy=r.g.position.y;r.max=r.kind==='car'?22:17;r.wb=r.kind==='car'?2.6:1.2;r.ms=r.kind==='car'?.5:.6;r.g.visible=true}
+ if(n.t==='p'){r=convertParked(n.o);r.sid='p'+parkedList.indexOf(n.o);r.col=n.o.color;rideables.push(r)}
+  else if(n.t==='m'){r=n.o;mpRvDel(r.sid,true);r.owner=null;rideables.push(r);r.g.visible=true}
+ else if(n.t==='t'){r=n.o;const ix=vehicles.indexOf(r);if(ix>=0)vehicles.splice(ix,1);rideables.push(r);r.gy=r.g.position.y;r.max=r.kind==='car'?22:17;r.wb=r.kind==='car'?2.6:1.2;r.ms=r.kind==='car'?.5:.6;r.g.visible=true;r.sid='t'+r.id}
  else r=n.o;
+ if(r.sid&&n.t!=='r')mpClaim(r);
  if(r.riders)r.riders.forEach(q=>q.visible=false);
  return r}
 function blockedR(x,y,r){if(x<24||y<24||x>WORLD-24||y>WORLD-24)return true;if((inLake(x,y,-4)||seaDeep(x,y))&&!onBridge(x,y))return true;return hitSolid(x,y,r)}
@@ -1495,7 +1651,7 @@ function apPlanOld(r,tx,tz,name){const nd=(x,z)=>[clamp(Math.round((x/K-1362)/22
  wp.push([tx,tz]);return{wp,cruise:r.kind==='car'?14:11,stk:0,gt:0,n:name||'đích'}}
 
 // ================= GIAO THÔNG: đèn tín hiệu, nhường đường, va chạm xe, tìm đường tránh nhà =================
-function tlState(k,l,ax){const T=24,q=(tm+((k*5+l*3)%4)*6)%T,ph=ax===0?q:(q+12)%T;return ph<9?'g':ph<11?'y':'r'}
+function tlState(k,l,ax){const T=24,q=((tm+MP.tlOff+((k*5+l*3)%4)*6)%T+T)%T,ph=ax===0?q:(q+12)%T;return ph<9?'g':ph<11?'y':'r'}
 function updTL(){if(!TL.mesh)return;const q=Math.floor(tm*4);if(q===TL.t)return;TL.t=q;const C=[0x35e06b,0xffd23f,0xff3b30],col=new THREE.Color();
  TL.lamps.forEach((p,i)=>{const s=tlState(p.k,p.l,p.axis),c=s==='g'?C[0]:s==='y'?C[1]:C[2];if(p.c!==c){p.c=c;TL.mesh.setColorAt(i,col.setHex(c));TL.mesh.instanceColor.needsUpdate=true}})}
 function vPlan(v){if(!v.pn){const n=nbrs(v.nk,v.nl).filter(p=>!(p[0]===v.k&&p[1]===v.l));v.pn=n.length?n[Math.floor(Math.random()*n.length)]:[v.k,v.l]}return v.pn}
@@ -1528,7 +1684,7 @@ function aiLimit(r){const car=r.kind==='car',fx=Math.sin(r.psi),fz=Math.cos(r.ps
   if(Math.abs(rx*fz-rz*fx)<1.7&&Math.cos(o.psi-r.psi)>.5)lim=Math.min(lim,Math.max(0,(ah-5.2)*1.2+Math.max(0,o.speed||0)*.5))}
  return lim}
 function vehHit(r,x,z,psi){const car=r.kind==='car',sx=Math.sin(psi),sz=Math.cos(psi),rr=car?.9:.6,pts=car?[-1,1]:[0];
- for(const o of vehicles.concat(rideables)){if(o===r||!o.g||!o.g.visible||o.down>0)continue;const dx0=o.x-r.x,dz0=o.z-r.z;if(dx0*dx0+dz0*dz0>36)continue;
+ for(const arr_ of VHARR)for(const o of arr_){if(o===r||!o.g||!o.g.visible||o.down>0)continue;const dx0=o.x-r.x,dz0=o.z-r.z;if(dx0*dx0+dz0*dz0>36)continue;
   const oc=o.kind==='car',osx=Math.sin(o.psi),osz=Math.cos(o.psi),orr=oc?.9:.6,opts=oc?[-1,1]:[0];
   for(const a of pts)for(const b of opts){const bx=o.x+osx*b,bz=o.z+osz*b,d=Math.hypot(x+sx*a-bx,z+sz*a-bz),d0=Math.hypot(r.x+sx*a-bx,r.z+sz*a-bz);if(d<rr+orr&&d<d0)return true}}
  return false}
@@ -1577,10 +1733,11 @@ const dlgEl=document.getElementById('dlg'),dtextEl=document.getElementById('dtex
 let talk=null,uiLock=false,chatOpen=false,hzCool=0,clog=[],clogT=0;
 const hzNorm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 function say(who,text){try{pmPush(who,text)}catch(_){}clog.push([who,text]);if(clog.length>6)clog.shift();clogEl.textContent=clog.map(l=>l[0]+': '+l[1]).join('\n');clogEl.style.whiteSpace='pre-wrap';chatEl.style.display=phoneOpen?'none':'block';clearTimeout(clogT);clogT=setTimeout(()=>{if(!chatOpen)chatEl.style.display='none'},9000)}
-function openDlg(text,choices){talk=choices&&choices.length?'q':'reply';uiLock=true;dlgEl.style.display='block';dtextEl.textContent=text;dchEl.innerHTML=(choices||[]).map((c,i)=>'<span data-c="'+(i+1)+'">'+(i+1)+'. '+c+'</span>').join('')}
-function closeDlg(){talk=null;uiLock=false;dlgEl.style.display='none';hzCool=performance.now()+350}
+let dlgCb=null;function openDlg(text,choices){talk=choices&&choices.length?'q':'reply';uiLock=true;dlgEl.style.display='block';dtextEl.textContent=text;dchEl.innerHTML=(choices||[]).map((c,i)=>'<span data-c="'+(i+1)+'">'+(i+1)+'. '+c+'</span>').join('')}
+function closeDlg(){talk=null;uiLock=false;dlgEl.style.display='none';hzCool=performance.now()+350;dlgCb=null;const dn=document.getElementById('dname');if(dn)dn.textContent='Hazen';dtextEl.style.whiteSpace=''}
 function hzNear(){return !ride&&!hz.aboard&&Math.hypot(hz.x-P.x*K,hz.z-P.y*K)<3.8}
 function hzChoose(c){
+ if(dlgCb){const f=dlgCb;dlgCb=null;closeDlg();f(c);return}
  if(c===1){hz.sulk=18;openDlg('Hừ… tôi chỉ hỏi thôi mà! Khó tính thế. (Hazen quay mặt đi, có vẻ giận)',null);setTimeout(()=>{if(talk==='reply')closeDlg()},3200)}
  else if(c===2){hz.friend=true;hz.stay=false;hz.sulk=0;hz.solid.off=true;openDlg('Ồ, đi chơi hả? Cho mình đi cùng với! Mình là Hazen. Kết bạn nhé? 🤝  — Bạn đã kết bạn với Hazen! Hazen sẽ đi theo bạn và lên xe cùng bạn. Nhấn T để nhắn tin.',null);showToast('🤝 Bạn và Hazen đã là bạn bè!');chatBtn.style.display='flex';setTimeout(()=>{if(talk==='reply')closeDlg()},5200)}}
 dchEl.addEventListener('click',e=>{const c=e.target&&e.target.getAttribute&&e.target.getAttribute('data-c');if(c&&talk==='q')hzChoose(+c)});
@@ -1671,7 +1828,7 @@ function hzReply(t){const s=hzNorm(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,
 cinEl.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){const t=cinEl.value.trim();cinEl.value='';if(t){say('Bạn',t);hzTalk(t)}}else if(e.key==='Escape')closeChat()});
 cinEl.addEventListener('keyup',e=>e.stopPropagation());
 addEventListener('keydown',e=>{const k=e.key;
- if(talk==='q'){if(k==='1')hzChoose(1);else if(k==='2')hzChoose(2);else if(k==='Escape')closeDlg();return}
+ if(talk==='q'){if(k==='1'||k==='2'||(k==='3'&&dlgCb)){e.stopImmediatePropagation();hzChoose(+k)}else if(k==='Escape')closeDlg();return}
  if(talk==='reply'){if(k==='Enter'||k===' '||k.toLowerCase()==='e'||k==='Escape')closeDlg();return}
  if(k==='Escape'&&chatOpen){closeChat();return}
  if(!e.repeat&&(k==='e'||k==='E')&&!chatOpen){if(hz.friend)openChat();else if(hzNear())hzInteract()}});
@@ -1831,7 +1988,7 @@ function makeAK(){const g=new THREE.Group(),a=new THREE.Mesh(AKG.metal,GMAT.meta
 const inv={ak:0,mag:0,branch:0},gun={out:false,ammo:30,rel:0,cool:0,flash:0};
 let HELD=null,eatT=0,eatDone=false;
 let SHOP_PAY='cash';
-let pendingShopPayment=null;
+let pendingShopPayment=null;let pendingHousePayment=null,wantHome=false,wantFurn=false;
 function openSellerBankPayment(price,label){const hi=houseAt(P.x,P.y),ty=shopOf.get(hi)||'grocery',q=sellerAt(hi);pendingShopPayment={price,label,ty,seller:q};const recipient=({grocery:1,cafe:2,pho:3,bakery:4})[ty]??1;BK.sel=recipient;phoneToggle(true);if(phoneOpen){phoneShow('bank');phBank(String(price), 'Thanh toán '+label,'📱 Xác nhận chuyển khoản cho '+(q?q.name:SHOP_NAME[ty])+'.');}}
 const FOODS={
  water:{n:'Chai nước suối',ic:'💧',p:8,th:35,col:0x7fd6f5},soda:{n:'Nước ngọt lon',ic:'🥤',p:12,th:30,hu:2,col:0xc8102e},
@@ -1973,6 +2130,94 @@ function moneyTxt(){return '💰 '+money.toLocaleString('vi-VN')+'k'}
 function updMoney(){moneyEl.textContent=moneyTxt()}updMoney();
 const VIT={hu:85,th:90,buff:0,wt:0,key:''};
 const vitEl=document.createElement('div');vitEl.style.cssText='font-size:12px;margin-top:3px;color:#fff;font-weight:600';moneyEl.after(vitEl);
+const homeEl=document.createElement('div');homeEl.style.cssText='font-size:12px;margin-top:3px;color:#ffd9a0;font-weight:600;display:none';moneyEl.after(homeEl);
+const homeBtn=document.getElementById('homeBtn');
+function updHome(){homeEl.style.display=OWNED.size?'block':'none';homeEl.textContent='🏠 Nhà sở hữu: '+OWNED.size}updHome();
+function houseEligible(i){const h=houses[i];return !!h&&h.roof!=='#c0392b'&&!shopOf.has(i)&&!RO.has(i)}
+function houseArea(i){const h=houses[i];return Math.round(h.w*h.h*K*K)}
+function housePrice(i){const h=houses[i],city=h.x>1330&&h.x<2710&&h.y>1330&&h.y<2710;return Math.max(2500,Math.round((1500+houseArea(i)*16)*(city?1.4:1)/50)*50)}
+function houseTarget(hi,nd,nDist){if(ride||sleepB)return -1;let i=-1;if(hi>=0)i=hi;else if(nd&&nDist<70*70)i=nd.i;return i>=0&&houseEligible(i)?i:-1}
+function houseSignUpdate(i){const k=FSIGN_OF.get(i);if(k===undefined||!FSM.sale)return;const q=FSIGNS[k],o=OWNED.has(i)||RO.has(i);setInst(FSM.sale,k,q.x,q.y,q.z,o?0:1.25,o?0:.62,o?0:.05,0);setInst(FSM.own,k,q.x,q.y,q.z,o?1.25:0,o?.62:0,o?.05:0,0);FSM.sale.instanceMatrix.needsUpdate=FSM.own.instanceMatrix.needsUpdate=true}
+function houseBuyStart(i){if(talk||chatOpen||OWNED.has(i))return;if(RO.has(i)){showToast('🏠 Nhà này đã có chủ: '+RO.get(i).n);return}const price=housePrice(i);
+ openDlg('🏠 Nhà #'+(i+1)+' · '+houseArea(i)+' m² · Giá '+price.toLocaleString('vi-VN')+'k\nMua xong, người đang ở sẽ chuyển đi — nhà chỉ còn mình bạn.\n💵 Tiền mặt: '+money.toLocaleString('vi-VN')+'k   🏦 Ngân hàng: '+BK.bal.toLocaleString('vi-VN')+'k\nChọn cách thanh toán:',['💵 Tiền mặt','🏦 Chuyển khoản','❌ Hủy']);
+ const dn=document.getElementById('dname');if(dn)dn.textContent='Môi giới nhà đất';dtextEl.style.whiteSpace='pre-line';
+ dlgCb=c=>{if(c===1){if(money<price){showToast('💸 Tiền mặt không đủ ('+money.toLocaleString('vi-VN')+'k/'+price.toLocaleString('vi-VN')+'k). Hãy rút tiền ở app Ngân hàng hoặc chọn chuyển khoản.');return}money-=price;updMoney();houseComplete(i,'cash')}
+  else if(c===2){if(BK.bal<price){showToast('💸 Số dư ngân hàng không đủ ('+BK.bal.toLocaleString('vi-VN')+'k/'+price.toLocaleString('vi-VN')+'k).');return}pendingShopPayment=null;pendingHousePayment={i,price};BK.sel=6;phoneToggle(true);if(phoneOpen){phoneShow('bank');phBank(String(price),'Mua nhà #'+(i+1),'📱 Chuyển đúng '+bkF(price)+' cho Môi giới nhà đất rồi bấm Chuyển.')}}}}
+function houseComplete(i,how){MP.dirty.ho=1;OWNED.add(i);try{localStorage.setItem('hdct-houses',JSON.stringify([...OWNED]))}catch(_){}
+ for(let k=residents.length-1;k>=0;k--)if(residents[k].i===i){scene.remove(residents[k].g);residents.splice(k,1)}
+ for(let k=pets.length-1;k>=0;k--)if(pets[k].indoor&&pets[k].hi===i){scene.remove(pets[k].g);pets.splice(k,1)}
+ houseSignUpdate(i);updHome();showToast('🎉 Mua nhà thành công ('+(how==='cash'?'tiền mặt':'chuyển khoản')+')! Không còn ai ở đây — nhà là của bạn 🏠')}
+homeBtn.addEventListener('touchstart',e=>{wantHome=true;e.preventDefault();e.stopPropagation()},{passive:false});homeBtn.addEventListener('click',()=>{wantHome=true});
+// ================= XÂY DỰNG NỘI THẤT (trong nhà đã mua) =================
+const furnEl=document.getElementById('furnPanel'),furnBtn=document.getElementById('furnBtn');
+const FCAT=[
+ {k:'sofa',n:'Sofa',ic:'🛋️',p:400,w:1.8,d:.9},{k:'bed',n:'Giường đôi',ic:'🛏️',p:600,w:1.6,d:2.0},{k:'table',n:'Bàn ăn',ic:'🍽️',p:200,w:1.2,d:.8},
+ {k:'wardrobe',n:'Tủ quần áo',ic:'🚪',p:350,w:.6,d:1.1},{k:'shelf',n:'Kệ sách',ic:'📚',p:200,w:.35,d:1.0},{k:'tv',n:'TV + kệ',ic:'📺',p:500,w:1.2,d:.4},
+ {k:'desk',n:'Bàn làm việc',ic:'🖥️',p:300,w:1.2,d:.6},{k:'fridge',n:'Tủ lạnh',ic:'🧊',p:450,w:.7,d:.7},{k:'plant',n:'Chậu cây',ic:'🪴',p:60,w:.5,d:.5},
+ {k:'lamp',n:'Đèn đứng',ic:'💡',p:100,w:.4,d:.4},{k:'rug',n:'Thảm',ic:'🟥',p:120,w:2.0,d:1.4,nc:1}];
+const FDEF={};FCAT.forEach(d=>FDEF[d.k]=d);
+const FURN=[];let furnOpen=false,FPAY='cash',furnLast=0,furnId=0;
+try{window.__f=JSON.parse(localStorage.getItem('hdct-furn')||'[]')}catch(_){window.__f=[]}
+function mkFurn(k){const g=new THREE.Group();
+ const B=(x,y,z,sx,sy,sz,c)=>{const m=new THREE.Mesh(BOX,std(c,{flatShading:false}));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=m.receiveShadow=true;g.add(m)};
+ const C=(x,y,z,r,h,c)=>{const m=new THREE.Mesh(CYL12,std(c,{flatShading:false}));m.position.set(x,y,z);m.scale.set(r,h,r);m.castShadow=true;g.add(m)};
+ const S=(x,y,z,r,c)=>{const m=new THREE.Mesh(ICO1,std(c,{flatShading:false}));m.position.set(x,y,z);m.scale.setScalar(r);m.castShadow=true;g.add(m)};
+ if(k==='sofa'){B(0,.25,0,1.8,.5,.9,0x6d7f8f);B(0,.7,-.38,1.8,.5,.15,0x5d6f7f);for(const q of[-1,1])B(q*.85,.45,0,.15,.4,.9,0x5d6f7f);B(-.42,.55,.07,.78,.12,.6,0x7d8f9f);B(.42,.55,.07,.78,.12,.6,0x7d8f9f)}
+ else if(k==='bed'){B(0,.22,0,1.6,.44,2.0,0x7a5a3a);B(0,.5,.05,1.5,.14,1.9,0xf1ece0);B(0,.6,.4,1.52,.1,1.2,0xa8465a);B(-.35,.64,-.8,.5,.12,.3,0xffffff);B(.35,.64,-.8,.5,.12,.3,0xffffff);B(0,.6,-1.0,1.64,.9,.07,0x5a3f28)}
+ else if(k==='table'){B(0,.75,0,1.2,.06,.8,0x8b6a43);for(const a of[-1,1])for(const c of[-1,1])B(a*.54,.36,c*.34,.06,.72,.06,0x6b4a32);C(0,.84,0,.07,.1,0xe8dfc4);S(0,.93,0,.06,0xd9534f)}
+ else if(k==='wardrobe'){B(0,.95,0,.6,1.9,1.1,0x6b4a32);B(.31,.95,0,.01,1.7,.02,0x3a2a1e);B(.32,.95,-.12,.02,.2,.03,0xc9b97a);B(.32,.95,.12,.02,.2,.03,0xc9b97a)}
+ else if(k==='shelf'){B(0,.9,0,.35,1.8,1.0,0x8b6a43);for(let i=0;i<5;i++){B(.02,.2+i*.38,0,.3,.03,.94,0x6b4a32);for(let j=0;j<5;j++)B(.03,.3+i*.38,-.38+j*.18,.18,.2,.1,[0xc0392b,0x2e86c1,0x27ae60,0xf1c40f,0x8e44ad][(i+j)%5])}}
+ else if(k==='tv'){B(0,.25,0,1.2,.5,.4,0x5a3f28);B(0,.85,0,1.0,.55,.05,0x101010);B(0,.55,0,.2,.06,.15,0x222222)}
+ else if(k==='desk'){B(0,.75,0,1.2,.05,.6,0x8b6a43);for(const a of[-1,1])B(a*.55,.37,0,.05,.74,.5,0x6b4a32);B(0,.8,.1,.36,.02,.25,0x2b2b2b);B(0,.95,-.12,.4,.28,.03,0x1c2530);B(0,.82,-.12,.05,.1,.05,0x333333)}
+ else if(k==='fridge'){B(0,.92,0,.7,1.84,.7,0xdfe3e6);B(0,1.3,.355,.7,.012,.01,0x9aa0a4);B(.28,1.6,.36,.03,.4,.03,0x8a8e92);B(.28,.95,.36,.03,.3,.03,0x8a8e92)}
+ else if(k==='plant'){C(0,.2,0,.2,.4,0xb5654a);S(0,.62,0,.3,0x3d8b40);S(.12,.82,.05,.2,0x4f9d4f)}
+ else if(k==='lamp'){C(0,.02,0,.18,.04,0x333333);C(0,.8,0,.02,1.6,0x555555);C(0,1.65,0,.18,.26,0xf6e7b8)}
+ else if(k==='rug'){B(0,.012,0,2.0,.024,1.4,0xa8465a);B(0,.016,0,1.7,.026,1.1,0xe9c46a)}
+ return g}
+function furnY(hi,lv){return lv?houseB[hi]+3.32:houseB[hi]+.17}
+function furnSize(d,r){return r%2?[d.d,d.w]:[d.w,d.d]}
+function furnSolid(it){const d=FDEF[it.k];if(d.nc)return;const[sw,sd]=furnSize(d,it.r);it.sol={x:(it.x-sw/2)/K,y:(it.z-sd/2)/K,w:sw/K,h:sd/K,lvl:it.l};addSolid(it.sol)}
+function furnUnsolid(it){if(!it.sol)return;for(const c of sgrid){const q=c.indexOf(it.sol);if(q>=0)c.splice(q,1)}it.sol=null}
+function furnFits(d,x,z,r,hi,lv){const[sw,sd]=furnSize(d,r),h=houses[hi];
+ if(x-sw/2<(h.x+3)*K+.25||x+sw/2>(h.x+h.w-3)*K-.25||z-sd/2<(h.y+3)*K+.25||z+sd/2>(h.y+h.h-3)*K-.25)return false;
+ const si=stairInfo[hi];if(si&&x+sw/2>si.x0*K-.1&&x-sw/2<si.x1*K+.1&&z+sd/2>si.zt*K-.3&&z-sd/2<si.zb*K+.3)return false;
+ const keep=CURLVL;CURLVL=lv;let ok=true;
+ for(let a=-sw/2;a<=sw/2+.01&&ok;a+=Math.max(.2,sw/4))for(let b=-sd/2;b<=sd/2+.01;b+=Math.max(.2,sd/4))if(hitSolid((x+a)/K,(z+b)/K,1)){ok=false;break}
+ CURLVL=keep;return ok}
+function furnSave(){MP.dirty.fu=1;try{localStorage.setItem('hdct-furn',JSON.stringify(FURN.map(f=>({h:f.h,l:f.l,k:f.k,x:+f.x.toFixed(2),z:+f.z.toFixed(2),r:f.r}))))}catch(_){}}
+function furnPlace(rec){const it={id:++furnId,h:rec.h,l:rec.l,k:rec.k,x:rec.x,z:rec.z,r:rec.r||0,g:mkFurn(rec.k),sol:null};
+ it.g.position.set(it.x,furnY(it.h,it.l),it.z);it.g.rotation.y=it.r*Math.PI/2;scene.add(it.g);furnSolid(it);FURN.push(it);return it}
+function furnNear(){const hi=houseAt(P.x,P.y);if(hi<0)return null;const lv=(stairInfo[hi]&&P.h>houseB[hi]+1.7)?1:0;let b=null,bd=3.5;
+ for(const f of FURN){if(f.h!==hi||f.l!==lv)continue;const d=Math.hypot(f.x-P.x*K,f.z-P.y*K);if(d<bd){bd=d;b=f}}return b}
+function furnPay(price,name){if(FPAY==='bank'){if(BK.bal<price){showToast('💸 Tài khoản ngân hàng không đủ tiền');return false}BK.bal-=price;bkLog('out','Mua nội thất: '+name,price)}
+ else{if(money<price){showToast('💸 Tiền mặt không đủ');return false}money-=price;updMoney()}return true}
+function furnRender(){const sc=furnEl.scrollTop,n=furnNear();
+ const pb=(a,t,on)=>'<button data-f="'+a+'" style="flex:1;'+(on?'':'background:#444;')+'">'+t+'</button>';
+ let h='<div style="display:flex;align-items:center"><b style="font-size:16px">🛋 Xây dựng nội thất</b><button data-f="close" style="margin-left:auto;background:#444">✕</button></div>';
+ h+='<div style="display:flex;gap:6px;margin:8px 0">'+pb('pay-cash','💵 '+money.toLocaleString('vi-VN')+'k',FPAY==='cash')+pb('pay-bank','🏦 '+BK.bal.toLocaleString('vi-VN')+'k',FPAY==='bank')+'</div>';
+ if(n){const d=FDEF[n.k];h+='<div style="background:rgba(224,123,31,.22);border-radius:10px;padding:6px 8px;margin-bottom:6px">Gần bạn: <b>'+d.ic+' '+d.n+'</b><div style="display:flex;gap:5px;margin-top:6px">'+pb('rot','↻ Xoay',1)+pb('mv','⇢ Dời',1)+pb('del','🗑 Thu hồi',1)+'</div></div>'}
+ else h+='<div style="font-size:12px;color:#ccc;margin-bottom:6px">Quay mặt về chỗ muốn đặt rồi bấm Mua — đồ xuất hiện ngay phía trước bạn. Đứng gần món đồ để xoay / dời / thu hồi (hoàn 70%). Lên tầng 2 để đặt đồ phòng ngủ.</div>';
+ for(const d of FCAT)h+='<div class="fr"><span style="font-size:20px">'+d.ic+'</span><span>'+d.n+'</span><b>'+d.p+'k</b><button data-f="buy:'+d.k+'">Mua</button></div>';
+ furnEl.innerHTML=h;furnEl.scrollTop=sc}
+function furnToggle(on){on=on===undefined?!furnOpen:on;if(on===furnOpen)return;furnOpen=on;furnEl.style.display=on?'block':'none';if(on){furnLast=0;furnRender()}}
+function furnTick(hi){if(!furnOpen)return;if(!(hi>=0&&OWNED.has(hi))){furnToggle(false);return}const n=furnNear(),key=n?n.id:-1;if(key!==furnLast){furnLast=key;furnRender()}}
+furnEl.addEventListener('click',e=>{const t=e.target.closest?e.target.closest('[data-f]'):null;if(!t)return;const a=t.getAttribute('data-f'),hi=houseAt(P.x,P.y);if(hi<0||!OWNED.has(hi))return;
+ const lv=(stairInfo[hi]&&P.h>houseB[hi]+1.7)?1:0;
+ if(a==='close')furnToggle(false);
+ else if(a==='pay-cash'||a==='pay-bank')FPAY=a.slice(4);
+ else if(a.startsWith('buy:')){const d=FDEF[a.slice(4)];if(!d)return;const dist=Math.max(d.w,d.d)/2+.9,x=P.x*K+Math.sin(P.face)*dist,z=P.y*K+Math.cos(P.face)*dist;
+  if(!furnFits(d,x,z,0,hi,lv)){showToast('❌ Chỗ này không đặt được (vướng tường/đồ khác/cầu thang). Hãy quay hướng khác.');return}
+  if(!furnPay(d.p,d.n))return;furnPlace({h:hi,l:lv,k:d.k,x,z,r:0});furnSave();showToast('✅ Đã đặt '+d.ic+' '+d.n)}
+ else{const n=furnNear();if(!n)return;const d=FDEF[n.k];
+  if(a==='del'){furnUnsolid(n);scene.remove(n.g);FURN.splice(FURN.indexOf(n),1);const rf=Math.floor(d.p*.7);money+=rf;updMoney();furnSave();showToast('🗑 Đã thu hồi '+d.n+' (+'+rf+'k tiền mặt)')}
+  else if(a==='rot'){const nr=(n.r+1)%4;furnUnsolid(n);if(furnFits(d,n.x,n.z,nr,hi,n.l)){n.r=nr;n.g.rotation.y=nr*Math.PI/2;furnSave()}else showToast('❌ Không đủ chỗ để xoay');furnSolid(n)}
+  else if(a==='mv'){const dist=Math.max(d.w,d.d)/2+.9,x=P.x*K+Math.sin(P.face)*dist,z=P.y*K+Math.cos(P.face)*dist;furnUnsolid(n);
+   if(furnFits(d,x,z,n.r,hi,lv)){n.x=x;n.z=z;n.l=lv;n.g.position.set(x,furnY(hi,lv),z);furnSave()}else showToast('❌ Chỗ mới không đặt được');furnSolid(n)}}
+ furnLast=0;furnRender()});
+furnBtn.addEventListener('touchstart',e=>{wantFurn=true;e.preventDefault();e.stopPropagation()},{passive:false});furnBtn.addEventListener('click',()=>{wantFurn=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&furnOpen)furnToggle(false)});
+for(const r of window.__f)if(OWNED.has(r.h)&&FDEF[r.k]&&houses[r.h])furnPlace(r);
+
 function vitTxt(){vitEl.textContent='🍖 No '+Math.round(VIT.hu)+'%  ·  💧 Khát '+Math.round(VIT.th)+'%'+(VIT.buff>0?'  ·  ⚡'+Math.ceil(VIT.buff)+'s':'')}vitTxt();
 function shopPay(price,label){
  if(SHOP_PAY==='bank'){if(BK.bal<price){showToast('💸 Tài khoản ngân hàng không đủ tiền');startSellerChase(sellerAt(houseAt(P.x,P.y)),'không đủ tiền');return false}BK.bal-=price;bkLog('out','Mua '+label,price);showToast('🏦 −'+price.toLocaleString('vi-VN')+'k · '+label)}
@@ -2112,7 +2357,7 @@ function envUpdate(dt,inside,pxw,pzw,pyw){
  mixH(cTop,0x6fb4ec,H*day*.6);mixH(cHor,0xf7e6b8,H*day*.85);
  mixH(cTop,0xa8bdd3,C*.9,dim);mixH(cHor,0xe4ecf2,C*.9,dim);
  mixH(cTop,0x4f5862,R*.92,dim);mixH(cHor,0x7d8791,R*.92,dim);
- skyPaint(cTop,cHor);scene.fog.color.copy(cHor);scene.fog.near=60-46*R-38*C-15*H;scene.fog.far=195-100*R-70*C-30*H;
+ if((fc&3)===0)skyPaint(cTop,cHor);scene.fog.color.copy(cHor);scene.fog.near=60-46*R-38*C-15*H;scene.fog.far=195-100*R-70*C-30*H;
  LX=-Math.cos(a)*.9;LY=Math.max(.3,Math.abs(el));LZ=.25;const nl=Math.hypot(LX,LY,LZ);LX/=nl;LY/=nl;LZ/=nl;
  const sunI=2.3*(1-.7*R)*(1-.25*C)*(1+.15*H);sun.intensity=.55+(sunI-.55)*day;
  sun.color.set(0x7f94d8).lerp(cA.set(0xfff0d0),day);mixH(sun.color,0xff9a55,dusk*(1-R)*.9);mixH(sun.color,0xfff0a0,H*.5*day);
@@ -2180,14 +2425,14 @@ updHUD();let toastT=0;function showToast(t){toast.textContent=t;toast.style.opac
 
 // ----- game logic -----
 function blocked(x,y){return blockedR(x,y,5)}
-function houseAt(x,y){for(let i=0;i<houses.length;i++){const h=houses[i];if(x>h.x+3&&x<h.x+h.w-3&&y>h.y+3&&y<h.y+h.h-3)return i}return -1}
+var _haX,_haY,_haR=-1;function houseAt(x,y){if(x===_haX&&y===_haY)return _haR;let r=-1;for(let i=0;i<houses.length;i++){const h=houses[i];if(x>h.x+3&&x<h.x+h.w-3&&y>h.y+3&&y<h.y+h.h-3){r=i;break}}_haX=x;_haY=y;_haR=r;return r}
 const mini2=document.getElementById('mini').getContext('2d');
 const promptEl=document.getElementById('prompt'),actEl=document.getElementById('act'),rideEl=document.getElementById('ride'),speedEl=document.getElementById('speed'),lookEl=document.getElementById('lookind');
 const roomLight=new THREE.PointLight(0xffd9a0,0,18,2);scene.add(roomLight);
 let wantTalk=false,wantDoor=false,wantRide=false,ride=null,wantSleep=false;
 const sleepBtn=document.getElementById('sleepBtn'),zzEl=document.getElementById('zz');
 sleepBtn.addEventListener('touchstart',e=>{wantSleep=true;e.preventDefault();e.stopPropagation()},{passive:false});sleepBtn.addEventListener('click',()=>{wantSleep=true});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!e.repeat){if(k==='e')wantTalk=true;if(k==='o')wantDoor=true;if(k==='f')wantRide=true;if(k==='z')wantSleep=true}});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!e.repeat){if(k==='e')wantTalk=true;if(k==='o')wantDoor=true;if(k==='f')wantRide=true;if(k==='z')wantSleep=true;if(k==='h')wantHome=true;if(k==='k')wantFurn=true}});
 actEl.addEventListener('touchstart',e=>{wantTalk=true;wantDoor=true;wantPick=true;e.preventDefault();e.stopPropagation()},{passive:false});
 actEl.addEventListener('click',()=>{wantTalk=true;wantDoor=true});
 rideEl.addEventListener('touchstart',e=>{wantRide=true;e.preventDefault();e.stopPropagation()},{passive:false});
@@ -2448,7 +2693,7 @@ try{const o=JSON.parse(localStorage.getItem('hdct-bank')||'null');if(o&&typeof o
 if(BK.bal<=0){BK.bal=5000;try{localStorage.setItem('hdct-bank',JSON.stringify({bal:BK.bal,acct:BK.acct,hist:BK.hist}))}catch(_){}}
 if(!BK.acct)BK.acct=String(Math.floor(1e9+Math.random()*9e9));
 function bkSave(){try{localStorage.setItem('hdct-bank',JSON.stringify({bal:BK.bal,acct:BK.acct,hist:BK.hist}))}catch(_){}}
-const BK_TO=[['Hazen','🧑','0912 345 678'],['Tạp hóa','🛒','0901 111 222'],['Quán cà phê','☕','0902 222 333'],['Quán phở','🍜','0903 333 444'],['Tiệm bánh mì','🥖','0904 444 555'],['Quỹ Hoa Đào','🌸','0905 555 666']];
+const BK_TO=[['Hazen','🧑','0912 345 678'],['Tạp hóa','🛒','0901 111 222'],['Quán cà phê','☕','0902 222 333'],['Quán phở','🍜','0903 333 444'],['Tiệm bánh mì','🥖','0904 444 555'],['Quỹ Hoa Đào','🌸','0905 555 666'],['Môi giới nhà đất','🏠','0906 666 777']];
 const bkF=n=>n.toLocaleString('vi-VN')+'k';
 function bkLog(k,t,a){BK.hist.unshift({k,t,a,w:phoneTime()+' · '+new Date().toLocaleDateString('vi-VN')});if(BK.hist.length>30)BK.hist.pop();bkSave()}
 function phBank(a,n,msg){a=a||'';n=n||'';msg=msg||'Chọn người nhận, nhập số tiền (đơn vị nghìn đồng).';pcont.scrollTop=0;
@@ -2462,6 +2707,8 @@ function phBank(a,n,msg){a=a||'';n=n||'';msg=msg||'Chọn người nhận, nhậ
 function bkAct(c){const ai=document.getElementById('bka'),ni=document.getElementById('bkn');const amt=Math.floor(+(ai&&ai.value)||0),note=(ni&&ni.value||'').trim();
  if(!(amt>0))return bkMsg('Hãy nhập số tiền hợp lệ.');
  if(c==='send'){const r=BK_TO[BK.sel];if(amt>BK.bal)return bkMsg('❌ Số dư không đủ.');
+  if(pendingHousePayment){const hp=pendingHousePayment;if(BK.sel!==6)return bkMsg('❌ Hãy chọn đúng tài khoản 🏠 Môi giới nhà đất.');if(amt!==hp.price)return bkMsg('❌ Số tiền phải đúng '+bkF(hp.price)+' để mua nhà.');BK.bal-=amt;bkLog('out','Mua nhà #'+(hp.i+1)+' · Môi giới nhà đất',amt);pendingHousePayment=null;phoneToggle(false);houseComplete(hp.i,'bank');return}
+  if(BK.sel===6)return bkMsg('🏠 Hãy đứng gần nhà muốn mua rồi bấm H (hoặc nút MUA NHÀ) để bắt đầu giao dịch.');
   if(pendingShopPayment){const pp=pendingShopPayment,expected=({grocery:1,cafe:2,pho:3,bakery:4})[pp.ty]??1;if(BK.sel!==expected)return bkMsg('❌ Hãy chọn đúng tài khoản người bán '+SHOP_NAME[pp.ty]+'.');if(amt!==pp.price)return bkMsg('❌ Số tiền phải đúng '+bkF(pp.price)+' để thanh toán đơn hàng.');if(amt>BK.bal)return bkMsg('❌ Số dư không đủ.');BK.bal-=amt;bkLog('out','Thanh toán '+pp.label+' cho '+(pp.seller?pp.seller.name:SHOP_NAME[pp.ty]),amt);pendingShopPayment=null;stopSellerChase();if(pp.label){if(pp.label===''){/* payment shortcut */}}updMoney();showToast('✅ Đã chuyển khoản cho người bán!');phoneToggle(false);if(pp.label&&pp.label.startsWith('MUA:')){const item=pp.label.slice(4);if(item==='ak')inv.ak=1;else if(item==='mag')inv.mag=Math.min(14,inv.mag+2);else if(FOODS[item])inv[item]=Math.min(20,inv[item]+1);shopRender();hudGun();if(bagOpen)bagRender()}return;}
   if(r[0]==='Hazen'&&!hz.friend)return bkMsg('❌ Bạn chưa kết bạn với Hazen. Hãy gặp Hazen và bấm E làm quen trước nhé.');
   BK.bal-=amt;bkLog('out','Chuyển cho '+r[0]+(note?' · '+note:''),amt);
@@ -2489,7 +2736,7 @@ function phoneToggle(on){on=on===undefined?!phoneOpen:on;if(on===phoneOpen)retur
  if(on){if(ride||sleepB){showToast(ride?'Xuống xe để dùng điện thoại':'Hãy dậy trước đã');return}if(talk||chatOpen)return;
   if(P.bench)benchLeave();if(bagOpen)bagToggle(false);if(shopOpen)shopToggle(false);emoteToggle(false);if(lookMode)setLook(false);
   phoneOpen=true;phoneEl.style.display='flex';plEmo={n:'phone',t:9999,dur:9999};phoneShow('home');clearInterval(phoneT);phoneT=setInterval(phoneTick,500)}
- else{phoneCameraStop();phoneOpen=false;phoneEl.style.display='none';clearInterval(phoneT);phoneT=null;if(plEmo&&plEmo.n==='phone')plEmo=null}}
+ else{pendingHousePayment=null;phoneCameraStop();phoneOpen=false;phoneEl.style.display='none';clearInterval(phoneT);phoneT=null;if(plEmo&&plEmo.n==='phone')plEmo=null}}
 phoneBtn.addEventListener('click',()=>phoneToggle());
 phoneBtn.addEventListener('touchstart',e=>{phoneToggle();e.preventDefault();e.stopPropagation()},{passive:false});
 addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();if(k==='escape'&&phoneOpen){phoneToggle(false);return}if(talk||chatOpen||phoneOpen)return;if(k==='p')phoneToggle()});
@@ -2696,8 +2943,8 @@ function mountNow(n){ride=takeVehicle(n);if(ride.kind==='bike'){ride.g.add(pl);p
 function dismount(){const r=ride,fx=Math.sin(r.psi),fz=Math.cos(r.psi);if(pl.parent!==scene){scene.add(pl);pl.scale.setScalar(ROBS);pl.rotation.set(0,0,0);for(const i of[0,1]){playerH.legs[i].hip.rotation.set(0,0,0);playerH.legs[i].knee.rotation.set(0,0,0);playerH.arms[i].sh.rotation.set(0,0,0);playerH.arms[i].el.rotation.set(0,0,0)}playerH.torso.rotation.set(0,0,0)}
  for(const o of[[Math.cos(r.psi),-Math.sin(r.psi),1.5],[-Math.cos(r.psi),Math.sin(r.psi),1.5],[-fx,-fz,2.4],[fx,fz,2.4]]){const x=(r.x+o[0]*o[2])/K,y=(r.z+o[1]*o[2])/K;if(!blocked(x,y)){P.x=x;P.y=y;P.face=r.psi;pl.visible=true;r.auto=null;r.ghost=false;hzUnboard(r,x*K,y*K);if(r.riders)r.riders.forEach(q=>q.visible=false);r.speed=0;ride=null;engineSound(false);return}}}
 try{const wv=gunH.visible;gunH.visible=true;gunFlash.visible=true;TR.forEach(t=>t.visible=true);renderer.compile(scene,camera);gunH.visible=wv}catch(_){gunH.visible=false}gunFlash.visible=false;TR.forEach(t=>t.visible=false);
-renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;fEma+=(Math.min(raw,.2)-fEma)*.04;shInt=fEma>.04?10:fEma>.03?7:fEma>.022?5:3;const dt=Math.min(.05,raw);last=now;tm+=dt;
- if(++prFr>=40){prFr=0;if(prCool>0)prCool--;else if(!document.hidden){if(fEma>.027&&prCur>.8){prCur=Math.max(.8,prCur-.15);prSet();prCool=4}else if(fEma<.0185&&prCur<PRMAX-.01){prCur=Math.min(PRMAX,prCur+.1);prSet();prCool=4}}}
+renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;fEma+=(Math.min(raw,.2)-fEma)*.04;shInt=fEma>.05?14:fEma>.04?10:fEma>.03?7:fEma>.022?5:3;const dt=Math.min(.05,raw);last=now;tm+=dt;
+ if(++prFr>=40){prFr=0;if(prCool>0)prCool--;else if(!document.hidden){if(fEma>.027&&prCur>.65){prCur=Math.max(.65,prCur-.15);prSet();prCool=4}else if(fEma<.0185&&prCur<PRMAX-.01){prCur=Math.min(PRMAX,prCur+.1);prSet();prCool=4}}}
  if(!ride&&!sleepB&&!chatOpen&&!phoneOpen)yaw+=((keys['a']||keys['arrowleft']?1:0)-(keys['d']||keys['arrowright']?1:0))*1.8*dt;
  let ix=0,iy=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0);
  ix+=jx;iy+=jy;if(sleepB){if(Math.abs(ix)+Math.abs(iy)>.5||keys[' ']||keys['a']||keys['d']||keys['arrowleft']||keys['arrowright'])wakeUp();ix=0;iy=0}if(P.bench){if(Math.abs(ix)+Math.abs(iy)>.3||keys[' ']||jumpHeld)benchLeave();else{ix=0;iy=0}}if(uiLock||bagOpen||shopOpen||phoneOpen){ix=0;iy=0}const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
@@ -2721,7 +2968,9 @@ renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;fEma+=(Math.min(raw,.2
  if(P.bench&&(ride||sleepB))P.bench=null;
  if(wantDoor){wantDoor=false;if(!talk&&!chatOpen&&nearD){if(nd.target===0)nd.target=1;else if(nDist>16*16)nd.target=0}}
  if(wantRide){wantRide=false;if(talk){}else if(ride){if(ride.taxiTrip)showToast('🚕 Đang trong chuyến taxi, xe sẽ dừng ở điểm đến.');else dismount()}else if(nearR){mountNow(nr);hzBoard(ride)}}
- const hi=houseAt(P.x,P.y);
+ const hi=houseAt(P.x,P.y);const hbT=houseTarget(hi,nd,nDist);
+ if(wantFurn){wantFurn=false;if(!talk&&!chatOpen&&!phoneOpen&&hi>=0&&OWNED.has(hi))furnToggle()}furnTick(hi);
+ if(wantHome){wantHome=false;if(hbT>=0&&!talk&&!chatOpen&&!phoneOpen&&!shopOpen&&!OWNED.has(hbT))houseBuyStart(hbT)}
  CURLVL=(!ride&&hi>=0&&stairInfo[hi]&&P.h>houseB[hi]+1.7)?1:0;
  let nbed=null;if(!ride&&CURLVL===1&&hi>=0)for(const b of beds)if(b.h===hi&&Math.hypot(b.x-P.x*K,b.z-P.y*K)<3.4)nbed=b;
  if(wantSleep){wantSleep=false;if(sleepB)wakeUp();else if(nbed&&!talk&&!chatOpen)goSleep(nbed)}
@@ -2730,12 +2979,12 @@ renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;fEma+=(Math.min(raw,.2
   if(jumpHeld||(keys[' ']&&!ride))wantJump=true;
   if(wantJump){wantJump=false;if(!ride&&!sleepB&&P.jy<=0&&!uiLock&&!bagOpen&&!shopOpen&&!phoneOpen&&!P.bench&&!talk&&!chatOpen)(P.jv=5.4,oof())}
   if(ride){P.jy=0;P.jv=0}else if(P.jv!==0||P.jy>0){P.jv-=15*dt;P.jy+=P.jv*dt;if(P.jy<=0){P.jy=0;P.jv=0}}
- for(const d of doors){if(d.target===1){const dx=P.x-d.px,dy=P.y-d.py;if(dx*dx+dy*dy>45*45&&hi!==d.i)d.target=0}
+ for(const d of doors){if(d.target===1){const dx=P.x-d.px,dy=P.y-d.py;if(dx*dx+dy*dy>45*45&&hi!==d.i&&!d.rmo)d.target=0}
   if(d.open!==d.target){d.open=clamp(d.open+(d.target?1:-1)*dt*2.2,0,1);d.grp.rotation.y=ease(d.open)*1.55}d.solid.off=d.open>.45}
  // prompts
- const parts=[];if(ride)parts.push('[F] Xuống xe');else{if(nearR)parts.push('[F] Lên '+(kindOf(nr.o)==='car'?'ô tô':'xe máy'));if(hzNear()&&!talk)parts.push(hz.friend?'[E] Nhắn tin với Hazen':'[E] Trò chuyện với Hazen');{const pk=!ride&&nearPickup(P.x*K,P.y*K);if(pk)parts.push('[G] Nhặt '+PK[pk.type].n)}if(sleepB)parts.push('[Z] Dậy');else if(nbed)parts.push('[Z] Nằm xuống ngủ');if(!phoneOpen){if(P.bench)parts.push('[C] Đứng dậy');else if(benchFind())parts.push('[C] Ngồi ghế')}if(nearD)parts.push(nd.target?'[O] Đóng cửa':'[O] Mở cửa');if(inShop)parts.push(shopOpen?'[T] Đóng cửa hàng':'[T] Mua hàng (có bán súng)')}
+ const parts=[];if(ride)parts.push('[F] Xuống xe');else{if(nearR)parts.push('[F] Lên '+(kindOf(nr.o)==='car'?'ô tô':'xe máy'));if(hzNear()&&!talk)parts.push(hz.friend?'[E] Nhắn tin với Hazen':'[E] Trò chuyện với Hazen');{const pk=!ride&&nearPickup(P.x*K,P.y*K);if(pk)parts.push('[G] Nhặt '+PK[pk.type].n)}if(sleepB)parts.push('[Z] Dậy');else if(nbed)parts.push('[Z] Nằm xuống ngủ');if(!phoneOpen){if(P.bench)parts.push('[C] Đứng dậy');else if(benchFind())parts.push('[C] Ngồi ghế')}if(nearD)parts.push(nd.target?'[O] Đóng cửa':'[O] Mở cửa');if(inShop)parts.push(shopOpen?'[T] Đóng cửa hàng':'[T] Mua hàng (có bán súng)');if(hbT>=0)parts.push(OWNED.has(hbT)?'🏠 Nhà của bạn'+(hi>=0?' · [K] Nội thất':''):'[H] Mua nhà · '+housePrice(hbT).toLocaleString('vi-VN')+'k')}
  setDsp(promptEl,parts.length?'block':'none');if(isTouch){setDsp(sleepBtn,sleepB||nbed?'flex':'none');setTxt(sleepBtn,sleepB?'DẬY':'NGỦ');setDsp(sitBtnEl,!ride&&!sleepB&&!phoneOpen&&(P.bench||benchFind())?'flex':'none');setTxt(sitBtnEl,P.bench?'ĐỨNG':'NGỒI')}if(zzEl._s!==!!sleepB){zzEl._s=!!sleepB;zzEl.style.opacity=sleepB?.6:0}if(parts.length)setTxt(promptEl,parts.join('   '));
- if(isTouch){const nh=hzNear()&&!talk,npk=!ride&&!!nearPickup(P.x*K,P.y*K),sd=nearD||nh||npk;setDsp(actEl,sd?'flex':'none');if(sd)setTxt(actEl,nh?'NÓI':(npk?'NHẶT':(nd.target?'ĐÓNG':'MỞ')));const sr=ride||nearR;setDsp(rideEl,sr?'flex':'none');if(sr)setTxt(rideEl,ride?'XUỐNG':'LÁI');setDsp(jumpEl,ride?'none':'flex');setDsp(buyBtn,inShop?'flex':'none')}
+ if(isTouch){const nh=hzNear()&&!talk,npk=!ride&&!!nearPickup(P.x*K,P.y*K),sd=nearD||nh||npk;setDsp(actEl,sd?'flex':'none');if(sd)setTxt(actEl,nh?'NÓI':(npk?'NHẶT':(nd.target?'ĐÓNG':'MỞ')));const sr=ride||nearR;setDsp(rideEl,sr?'flex':'none');if(sr)setTxt(rideEl,ride?'XUỐNG':'LÁI');setDsp(jumpEl,ride?'none':'flex');setDsp(buyBtn,inShop?'flex':'none');setDsp(homeBtn,hbT>=0&&!OWNED.has(hbT)?'flex':'none');setDsp(furnBtn,hi>=0&&OWNED.has(hi)&&!furnOpen?'flex':'none')}
  setDsp(speedEl,ride?'block':'none');if(ride)setTxt(speedEl,Math.round(Math.abs(ride.speed)*3.6)+' km/h');
  // height
  if(ride)P.h=ride.gy;else{const gh=hi>=0?floorY(hi,P.x,P.y,CURLVL===1):Hplayer(P.x,P.y);P.h+=(gh-P.h)*Math.min(1,dt*14)}
@@ -2763,7 +3012,7 @@ renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;fEma+=(Math.min(raw,.2
  petalTarget.set((P.x>4000&&P.y>1750&&P.y<3300)?0xffffff:(P.x>4000&&P.y>3300)?0xfff1c9:(P.y>4000)?0xc9e58a:P.y<1300?0xf9b4cf:P.y>2750?0xe8742e:(P.x>2900?0xf4d03f:0xffd6e6));if(WX.cold>.5)petalTarget.set(0xffffff);pm.color.lerp(petalTarget,dt*2);
  if(fc%3===0){mini2.clearRect(0,0,150,150);mini2.drawImage(mm,0,0);
  for(const lm of LM)if(lm.found){mini2.fillStyle='#2ecc71';mini2.beginPath();mini2.arc(lm.x*S,lm.y*S,2.5,0,7);mini2.fill()}
- mini2.fillStyle='#ffd166';for(const r of rideables)mini2.fillRect(r.x/K*S-1.5,r.z/K*S-1.5,3,3);mini2.fillStyle='#ffb347';for(const e of parkedList)if(!e.gone)mini2.fillRect(e.x/K*S-1,e.z/K*S-1,2,2);mini2.fillStyle='#ff4d4d';for(const q of pickups)if(!q.taken&&q.type!=='branch')mini2.fillRect(q.x/K*S-1.5,q.z/K*S-1.5,3,3);mini2.fillStyle='#4dd9d9';mini2.beginPath();mini2.arc((hz.aboard?ride?ride.x:hz.x:hz.x)/K*S,(hz.aboard?ride?ride.z:hz.z:hz.z)/K*S,3,0,7);mini2.fill();mini2.fillStyle='#bbb';for(const v of vehicles)mini2.fillRect(v.x/K*S-1,v.z/K*S-1,2,2);taxiMini();
+ mini2.fillStyle='#ffd166';for(const r of rideables)mini2.fillRect(r.x/K*S-1.5,r.z/K*S-1.5,3,3);for(const r of MP.rva)mini2.fillRect(r.x/K*S-1.5,r.z/K*S-1.5,3,3);mini2.fillStyle='#ffb347';for(const e of parkedList)if(!e.gone)mini2.fillRect(e.x/K*S-1,e.z/K*S-1,2,2);mini2.fillStyle='#ff4d4d';for(const q of pickups)if(!q.taken&&q.type!=='branch')mini2.fillRect(q.x/K*S-1.5,q.z/K*S-1.5,3,3);mini2.fillStyle='#7dff7d';for(const r of MP.remotes.values()){mini2.beginPath();mini2.arc(r.x/K*S,r.z/K*S,3.2,0,7);mini2.fill()}mini2.fillStyle='#4dd9d9';mini2.beginPath();mini2.arc((hz.aboard?ride?ride.x:hz.x:hz.x)/K*S,(hz.aboard?ride?ride.z:hz.z:hz.z)/K*S,3,0,7);mini2.fill();mini2.fillStyle='#bbb';for(const v of vehicles)mini2.fillRect(v.x/K*S-1,v.z/K*S-1,2,2);taxiMini();
  mini2.strokeStyle='#fff';mini2.lineWidth=2;mini2.beginPath();mini2.moveTo(P.x*S,P.y*S);mini2.lineTo(P.x*S+fx*14,P.y*S+fz*14);mini2.stroke();
  mini2.fillStyle='#fff';mini2.beginPath();mini2.arc(P.x*S,P.y*S,4,0,7);mini2.fill();mini2.fillStyle='#e63946';mini2.beginPath();mini2.arc(P.x*S,P.y*S,2.6,0,7);mini2.fill();}
  fc=(fc+1)|0;if(phoneOpen&&phoneApp==='camera')camTick(now);renderer.render(scene,camera);if(REC.on)recFrame(now);
